@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/sherwani", "destination": "/sherwani-indo-western-manufacturer", "permanent": true },
+    { "source": "/app", "destination": "https://app.lugano.in/app/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+    ]},
+    { "source": "/(.*)\\.(png|css)", "headers": [
+      { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }
+    ]}
+  ]
+}

@@ -8,3 +8,7 @@ Public pages for the Lugano Orders app: home page, privacy policy and terms (Goo
 - **Installable app** (10 Nov 2026): `app/index.html` + `app/shell.js` show the Order App full screen in a frame (the Order App allows it, and refuses any other site); `manifest.webmanifest`, `sw.js`, `install.js`, `icons/`. If the app doesn't say hello in the frame (not signed in, third-party cookies blocked, as on iPhones), the page opens the app's link directly. The app's photo cards / PDF are shared from this page (share/share.js). Details: DEVELOPER-NOTES in lugano-order-app, "Install".
 - `share/`: the app opens app.lugano.in/share and posts its files (photo cards, PDF) to it; this page, outside Google's frame, can open the phone's share sheet. Files only from `*-script.googleusercontent.com`, never uploaded.
 - Never put the Apps Script backend URL or the secret in this repository.
+
+## lugano.in (public website, Dec 2026)
+
+`www/` is the lugano.in website for retailers and wholesalers (SEO pages per product range, the ordering app, wholesale, contact). It is served by its own Vercel project (`lugano-website`, root directory `www`), separate from app.lugano.in. Edit the copy in `tools/build_www.py`, run `python3 tools/build_www.py`, and commit `tools/` and `www/` together; pushing `main` redeploys it.
