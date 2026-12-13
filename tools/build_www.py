@@ -60,7 +60,7 @@ BUSINESS_LD = {
     'alternateName': ['Lugano Ethnic Wear', 'Lugano Fashion'],
     'url': SITE + '/',
     'logo': SITE + '/logo.png',
-    'image': SITE + '/og.png',
+    'image': SITE + '/og.jpg',
     'description': "Manufacturer and wholesaler of men's ethnic, formal and occasion wear in Gandhi Nagar, Delhi: "
                    "sherwanis, Indo-western sets, kurta pajamas, Jodhpuri and bandhgala suits, blazers, suits, "
                    "tuxedos and kids' suits for retail shops across India.",
@@ -145,7 +145,7 @@ def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og.png">
+<meta property="og:image" content="{SITE}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
