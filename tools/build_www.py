@@ -109,23 +109,113 @@ def faq_ld(faqs):
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]}
 
 
+
+VERSION = TODAY.replace("-", "")
+# ---------------- Ranges, photos and shared pieces ----------------
+# Each range is one "chip" on the shade card: its colour, its size run, its page.
+RANGES = [
+    {'slug': 'sherwani-indo-western-manufacturer', 'key': 'sherwani', 'tone': 'maroon',
+     'name': 'Sherwani &amp; Indo-western', 'short': 'Sherwani &amp; Indo-western',
+     'blurb': 'Wedding sherwanis, Indo-western and shrug sets, Nehru jackets (koti), safa, stole and mala.'},
+    {'slug': 'kurta-pajama-jodhpuri-manufacturer', 'key': 'kurta', 'tone': 'green',
+     'name': 'Kurta pajama, Jodhpuri &amp; bandhgala', 'short': 'Kurta &amp; Jodhpuri',
+     'blurb': 'Embroidered and schiffli kurta pajamas, kurta-koti sets, Jodhpuri and bandhgala suits.'},
+    {'slug': 'blazer-suit-tuxedo-manufacturer', 'key': 'blazer', 'tone': 'black',
+     'name': 'Blazers, suits &amp; tuxedos', 'short': 'Blazers &amp; suits',
+     'blurb': 'Formal and casual blazers, two-piece and three-piece suits, tuxedos for receptions and parties.'},
+    {'slug': 'kids-suits-manufacturer', 'key': 'kids', 'tone': 'mustard',
+     'name': "Kids' suits", 'short': "Kids' suits",
+     'blurb': "Five-piece party suits and blazers for boys, in kids' size runs, to match the men's range."},
+]
+RANGE_BY_SLUG = {r['slug']: r for r in RANGES}
+MEN_SIZES = [34, 36, 38, 40, 42, 44, 46, 48]
+
+# Product photos: drop a JPG into www/img/ named after the key (sherwani.jpg, kurta.jpg, blazer.jpg,
+# kids.jpg, or an item key such as sherwani-1.jpg) and the chip shows the photo instead of plain cloth.
+IMG_DIR = os.path.join(OUT, 'img')
+
+
+def photo(key, alt):
+    if os.path.exists(os.path.join(IMG_DIR, key + '.jpg')):
+        return f'<img src="/img/{key}.jpg" alt="{esc(alt)}" loading="lazy" decoding="async">'
+    return ''
+
+
+ICON = {
+    'wa': '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9 9.2c.2 2.5 3 5.3 5.6 5.6l1.2-1.3-1.9-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.9z"/></svg>',
+    'call': '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>',
+    'arrow': '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+    'app': '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg>',
+}
+
+
+def sizes_html(r):
+    if r['key'] == 'kids':
+        return '<span class="sizes kids">Kids\' size runs</span>'
+    return '<span class="sizes">' + ''.join(f'<span>{s}</span>' for s in MEN_SIZES) + '</span>'
+
+
+def chip(r, tag='a', label=None, extra=''):
+    """One range as a swatch chip: cloth (or photo), name, size run."""
+    img = photo(r['key'], r['name'].replace('&amp;', '&'))
+    href = f' href="/{r["slug"]}"' if tag == 'a' else ''
+    return (f'<{tag} class="chip t-{r["tone"]}{" has-photo" if img else ""}{extra}"{href}>{img}'
+            f'<span class="chip-name">{label or r["name"]}</span>{sizes_html(r)}</{tag}>')
+
+
+def chips(active=None):
+    return '<div class="chips">' + ''.join(chip(r) for r in RANGES if r['slug'] != active) + '</div>'
+
+
+def spec(rows, cls=''):
+    """Ruled spec lines, like the quality block printed on a mill's shade card."""
+    items = ''.join(f'<div class="spec-row"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in rows)
+    return f'<dl class="spec {cls}">{items}</dl>'
+
+
+def actions(primary=None, secondary='call'):
+    p = primary or (WA_CAT, 'Get the catalogue on WhatsApp')
+    out = f'<a class="btn wa" href="{p[0]}" rel="nofollow">{ICON["wa"]}{p[1]}</a>'
+    if secondary == 'call':
+        out += f'<a class="btn line" href="tel:{BIZ["phone"]}">{ICON["call"]}Call {BIZ["phone_display"]}</a>'
+    elif secondary:
+        out += f'<a class="btn line" href="{secondary[0]}"{secondary[2] if len(secondary) > 2 else ""}>{ICON[secondary[3] if len(secondary) > 3 else "arrow"]}{secondary[1]}</a>'
+    return f'<div class="actions">{out}</div>'
+
+
 def faq_html(faqs, heading='Questions retailers ask'):
     items = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faqs)
-    return f'<section class="wrap faq"><h2>{heading}</h2>{items}</section>'
+    return f'<section class="wrap sec faq"><h2>{heading}</h2><div class="faq-list">{items}</div></section>'
 
 
 def cta_band(title="Get the full catalogue", text="Send us your shop name and city on WhatsApp. We'll reply with the catalogue, prices and how to see live stock on the Lugano app."):
-    return f'''<section class="band"><div class="wrap band-in">
+    return f'''<section class="close"><div class="wrap close-in">
 <div><h2>{title}</h2><p>{text}</p></div>
-<div class="btns"><a class="btn gold" href="{WA_CAT}" rel="nofollow">WhatsApp for catalogue</a>
-<a class="btn ghost" href="tel:{BIZ['phone']}">Call {BIZ['phone_display']}</a></div>
+<div class="actions">
+<a class="btn wa" href="{WA_CAT}" rel="nofollow">{ICON["wa"]}WhatsApp for catalogue</a>
+<a class="btn line light" href="tel:{BIZ['phone']}">{ICON["call"]}Call {BIZ['phone_display']}</a></div>
 </div></section>'''
+
+
+NAV_LABELS = [
+    ('sherwani-indo-western-manufacturer', 'Sherwani'),
+    ('kurta-pajama-jodhpuri-manufacturer', 'Kurta &amp; Jodhpuri'),
+    ('blazer-suit-tuxedo-manufacturer', 'Blazers &amp; suits'),
+    ('kids-suits-manufacturer', 'Kids'),
+    ('ordering-app', 'Ordering app'),
+    ('wholesale', 'Wholesale'),
+    ('contact', 'Contact'),
+]
 
 
 def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None):
     url = SITE + '/' + slug if slug else SITE + '/'
+    cur = active or slug
     nav = ''.join(
-        f'<a href="/{s}"{" aria-current=\"page\"" if s == (active or slug) else ""}>{n}</a>' for s, n in NAV)
+        f'<a href="/{s}"{" aria-current=\"page\"" if s == cur else ""}>'
+        + (f'<i class="dot t-{RANGE_BY_SLUG[s]["tone"]}" aria-hidden="true"></i>' if s in RANGE_BY_SLUG else '')
+        + f'{n}</a>' for s, n in NAV_LABELS)
+    body_cls = f' class="p-{RANGE_BY_SLUG[slug]["tone"]}"' if slug in RANGE_BY_SLUG else ''
     lds = [ld(BUSINESS_LD)] if not slug else []
     if crumb:
         lds.append(ld(breadcrumbs(slug, crumb)))
@@ -151,59 +241,70 @@ def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="IN-DL">
 <meta name="geo.placename" content="Gandhi Nagar, Delhi">
-<meta name="theme-color" content="#1c1a17">
+<meta name="theme-color" content="#120f18">
 <link rel="icon" href="/logo.png">
 <link rel="apple-touch-icon" href="/logo.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v={VERSION}">
 {chr(10).join(lds)}
 </head>
-<body>
+<body{body_cls}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap top-in">
+<header class="plate"><div class="wrap plate-in">
 <a class="brand" href="/" aria-label="Lugano home"><img src="/wordmark.png" alt="Lugano" width="122" height="22"></a>
-<a class="top-cta" href="{WA_CAT}" rel="nofollow">Get catalogue</a>
-</div><nav class="nav wrap" aria-label="Main">{nav}</nav></header>
+<nav class="nav" aria-label="Main">{nav}</nav>
+<a class="plate-wa" href="{WA_CAT}" rel="nofollow">{ICON["wa"]}<span>WhatsApp</span></a>
+</div></header>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="wrap foot-in">
-<div><img src="/wordmark.png" alt="Lugano" width="122" height="22" class="foot-logo">
+<div class="foot-brand"><img src="/wordmark.png" alt="Lugano" width="122" height="22" class="foot-logo">
 <p>Manufacturer and wholesaler of men's ethnic, formal and occasion wear, supplying retail shops across India since 2019.</p></div>
 <div><h3>Visit or write to us</h3>
 <address><b>{BIZ['legal']}</b><br>{BIZ['street']},<br>{BIZ['city']} {BIZ['pin']}, India<br>
 <a href="tel:{BIZ['phone']}">{BIZ['phone_display']}</a> (call / WhatsApp)<br>
 <a href="mailto:{BIZ['email']}">{BIZ['email']}</a><br><a href="{MAP}" rel="noopener">Open in Google Maps</a></address></div>
 <div><h3>Wholesale ranges</h3><ul>
-<li><a href="/sherwani-indo-western-manufacturer">Sherwani &amp; Indo-western</a></li>
-<li><a href="/kurta-pajama-jodhpuri-manufacturer">Kurta pajama, Jodhpuri &amp; bandhgala</a></li>
-<li><a href="/blazer-suit-tuxedo-manufacturer">Blazers, suits &amp; tuxedos</a></li>
-<li><a href="/kids-suits-manufacturer">Kids' suits</a></li>
+{''.join(f'<li><a href="/{r["slug"]}"><i class="dot t-{r["tone"]}" aria-hidden="true"></i>{r["name"]}</a></li>' for r in RANGES)}
 <li><a href="/ordering-app">Lugano ordering app</a></li>
 <li><a href="/wholesale">Become a retail partner</a></li></ul></div>
-</div><p class="wrap small">© {datetime.date.today().year} {BIZ['legal']} · <a href="https://app.lugano.in/privacy.html">Privacy</a></p></footer>
-<div class="dock"><a href="{WA_CAT}" rel="nofollow">WhatsApp</a><a href="tel:{BIZ['phone']}">Call</a><a href="{BIZ['app']}">Open app</a></div>
+</div><p class="wrap fine">© {datetime.date.today().year} {BIZ['legal']} · <a href="https://app.lugano.in/privacy.html">Privacy</a></p></footer>
+<nav class="dock" aria-label="Quick contact"><a class="d-wa" href="{WA_CAT}" rel="nofollow">{ICON["wa"]}WhatsApp</a><a href="tel:{BIZ['phone']}">{ICON["call"]}Call</a><a href="{BIZ['app']}">{ICON["app"]}Open app</a></nav>
+<script>(function(){{var a=document.querySelector('main .actions'),d=document.querySelector('.dock');if(!a||!d||!('IntersectionObserver'in window))return;new IntersectionObserver(function(e){{d.classList.toggle('away',e[0].isIntersecting)}}).observe(a)}})();</script>
 </body>
 </html>
 '''
 
 
 def category(slug, title, desc, crumb, h1, intro, ranges, why, occasions, faqs, related):
-    cards = ''.join(f'<div class="card"><h3>{esc(n)}</h3><p>{esc(t)}</p></div>' for n, t in ranges)
-    whys = ''.join(f'<li><b>{esc(a)}</b> {esc(b)}</li>' for a, b in why)
-    rel = ' · '.join(f'<a href="/{s}">{n}</a>' for s, n in related)
-    body = f'''<section class="hero small"><div class="wrap">
-<p class="eyebrow">Manufacturer &amp; wholesaler · Gandhi Nagar, Delhi</p>
+    r = RANGE_BY_SLUG[slug]
+    shots = [(n, t, photo(r['key'] + '-' + str(i), n)) for i, (n, t) in enumerate(ranges, 1)]
+    if all(img for _, _, img in shots):
+        made = '<ul class="items">' + ''.join(
+            f'<li class="item"><div class="chip mini t-{r["tone"]} has-photo">{img}</div><h3>{esc(n)}</h3><p>{esc(t)}</p></li>'
+            for n, t, img in shots) + '</ul>'
+    else:
+        made = spec([(esc(n), esc(t)) for n, t, _ in shots])
+    sizes = "Kids' size runs, sold as sets per colour; prices can differ by size." if r['key'] == 'kids' \
+        else 'Sizes 34 to 48, sold as sets: each colour comes in a run of sizes. Single extra sizes are available where stock allows.'
+    rows = [('Who makes it', 'Lugano, in Gandhi Nagar, Delhi. You buy from the manufacturer, not through traders.'),
+            ('Sizes &amp; sets', sizes)]
+    rows += [(esc(a.rstrip('.')), esc(b)) for a, b in why if not a.startswith('Sold in sets')]
+    rows += [('Occasions', esc(occasions))]
+    body = f'''<section class="range-head t-{r["tone"]}"><div class="wrap range-in">
+<p class="crumb"><a href="/">Lugano</a> / {crumb}</p>
 <h1>{h1}</h1><p class="lead">{intro}</p>
-<div class="btns"><a class="btn gold" href="{WA_CAT}" rel="nofollow">Get the catalogue on WhatsApp</a>
-<a class="btn ghost" href="{BIZ['app']}">See live stock on the app</a></div></div></section>
-<section class="wrap"><h2>What we make in this range</h2><div class="cards">{cards}</div></section>
-<section class="wrap two"><div><h2>Why shops stock it</h2><ul class="ticks">{whys}</ul></div>
-<div><h2>Made for these occasions</h2><p>{occasions}</p>
-<p class="muted">Also from Lugano: {rel}.</p></div></section>
+{actions(secondary=(BIZ['app'], 'See live stock on the app', '', 'app'))}
+{sizes_html(r)}
+<div class="fan" aria-hidden="true"><span class="chip t-{r["tone"]}"></span><span class="chip t-{r["tone"]}"></span><span class="chip t-{r["tone"]}{" has-photo" if photo(r["key"], "") else ""}">{photo(r["key"], "")}<span class="chip-name">{r["name"]}</span></span></div>
+</div></section>
+<section class="wrap sec"><h2>What we make in this range</h2>{made}</section>
+<section class="wrap sec"><h2>What a shop needs to know</h2>{spec(rows)}</section>
 {faq_html(faqs)}
+<section class="wrap sec"><h2>Also from Lugano</h2>{chips(active=slug)}</section>
 {cta_band()}'''
     return page(slug, title, desc, body, crumb=crumb, extra_ld=[faq_ld(faqs)])
-
 
 COMMON_WHY = [
     ('Sold in sets.', 'Each colour comes as a run of sizes, so your rack has the full size range; single extra sizes are available where stock allows.'),
@@ -224,49 +325,70 @@ HOME_FAQ = [
      'Message us on WhatsApp at +91 97161 45738 for the catalogue. Approved retailers also get the Lugano ordering app, which shows every design with photos and live stock in sets and sizes.'),
     ('Which sizes do you make?',
      "Men's garments are made in sizes 34 to 48, sold as sets of sizes per colour. Kids' suits come in kids' size runs."),
+    ('Is the stock in the app real?',
+     'Yes. The Lugano app shows what is in our godown, taken from our billing system, so there are no calls to check.'),
+    ('Do you add new designs?',
+     'Yes. New designs are added through the season and marked New in the app, with top sellers marked Top Selling.'),
+    ('Can I track my order?',
+     'Yes. Every order is tracked from booking to dispatch, and the app shows each step.'),
 ]
+
+SET_DEMO = ('<figure class="set-demo"><div class="set-tags">'
+            + ''.join(f'<span class="tag t-maroon"><b>{s}</b></span>' for s in MEN_SIZES)
+            + '</div><div class="set-brace" aria-hidden="true"></div>'
+            '<figcaption><b>One colour, a run of sizes: that is a set.</b> '
+            'Illustration. Single extra sizes are available where stock allows.</figcaption></figure>')
+
+STOCK_DEMO = '''<figure class="stock-demo" aria-label="Illustration of a design's stock in the app">
+<div class="sd-head"><span class="chip swatch t-maroon"></span><div><b>Design photo, name and colour</b><span>Stock from our billing system</span></div></div>
+<div class="sd-sizes">''' + ''.join(
+    f'<span class="{"out" if s in (46, 48) else ""}"><b>{s}</b><i>{"–" if s in (46, 48) else "in stock"}</i></span>'
+    for s in MEN_SIZES) + '''</div>
+<div class="sd-foot"><span class="qty"><i>−</i><b>1 set</b><i>+</i></span><span class="add">Add to order</span></div>
+<figcaption>Illustration of how a design shows in the app.</figcaption></figure>'''
+
 PAGES[''] = page(
     '', "Men's Ethnic & Formal Wear Manufacturer in Delhi | Lugano",
     "Manufacturer and wholesaler in Gandhi Nagar, Delhi: sherwanis, Indo-western, kurta pajama, Jodhpuri, blazers, suits and kids' suits for retailers. Catalogue on WhatsApp.",
-    f'''<section class="hero"><div class="wrap">
-<p class="eyebrow">Manufacturer &amp; wholesaler · Gandhi Nagar, Delhi · since 2019</p>
+    f'''<section class="hero"><div class="wrap hero-in">
+<div class="hero-copy">
 <h1>Men's ethnic, formal &amp; occasion wear manufacturer for retailers</h1>
-<p class="lead">Lugano makes sherwanis, Indo-western sets, kurta pajamas, Jodhpuri and bandhgala suits, blazers, suits, tuxedos and kids' suits, and supplies them wholesale to shops across India. Ask for the catalogue on WhatsApp, or order from live stock on the Lugano app.</p>
-<div class="btns"><a class="btn gold" href="{WA_CAT}" rel="nofollow">Get the catalogue on WhatsApp</a>
-<a class="btn ghost" href="tel:{BIZ['phone']}">Call {BIZ['phone_display']}</a></div>
-<ul class="stats"><li><b>1,500+</b>retail partners</li><li><b>22</b>states supplied</li><li><b>500+</b>cities &amp; towns</li><li><b>1,200+</b>designs in stock</li></ul>
+<p class="lead">Made by us in Gandhi Nagar, Delhi, sold wholesale to shops across India. Every design comes as a set: one colour in sizes 34 to 48. Ask for the catalogue on WhatsApp.</p>
+{actions()}
+<p class="facts"><span>Since 2019</span><span>1,500+ retail partners</span><span>22 states</span><span>1,200+ designs in stock</span></p>
+</div>
+<div class="hero-chips">{chips()}</div>
 </div></section>
 
-<section class="wrap"><h2>What we manufacture</h2>
-<p class="sub">Four wholesale ranges, each in sets of sizes per colour.</p>
-<div class="cards cats">
-<a class="card link" href="/sherwani-indo-western-manufacturer"><h3>Sherwani &amp; Indo-western</h3><p>Wedding sherwanis, Indo-western and shrug sets, Nehru jackets (koti), safa, stole and mala.</p><span>See the range →</span></a>
-<a class="card link" href="/kurta-pajama-jodhpuri-manufacturer"><h3>Kurta pajama, Jodhpuri &amp; bandhgala</h3><p>Embroidered and schiffli kurta pajamas, kurta-koti sets, Jodhpuri and bandhgala suits.</p><span>See the range →</span></a>
-<a class="card link" href="/blazer-suit-tuxedo-manufacturer"><h3>Blazers, suits &amp; tuxedos</h3><p>Formal and casual blazers, two-piece and three-piece suits, tuxedos for receptions and parties.</p><span>See the range →</span></a>
-<a class="card link" href="/kids-suits-manufacturer"><h3>Kids' suits</h3><p>Five-piece party suits and blazers for boys, in kids' size runs, to match the men's range.</p><span>See the range →</span></a>
-</div></section>
+<section class="wrap sec split">
+<div><h2>Every design comes in sets</h2>
+<p>We make sherwanis, Indo-western sets, kurta pajamas, Jodhpuri and bandhgala suits, blazers, suits, tuxedos and kids' suits. A set is one colour in a run of sizes, so your rack has the full size range for each colour you pick. See the sets and sizes we have for any design in the Lugano app.</p></div>
+{SET_DEMO}
+</section>
 
-<section class="wrap two"><div><h2>Why retailers buy from Lugano</h2><ul class="ticks">
-<li><b>We make what we sell.</b> Lugano designs and produces its own ranges, so you buy from the manufacturer, not through a chain of traders.</li>
-{''.join(f'<li><b>{esc(a)}</b> {esc(b)}</li>' for a, b in COMMON_WHY)}
-</ul></div>
-<div><h2>Occasion wear for every function</h2>
-<p>Wedding and baraat, sangeet and mehendi, engagement and reception, Eid, Diwali and festive season, parties and formal office wear: our ranges cover the occasions your customers shop for, from the groom's sherwani to the guest's blazer and the boy's party suit.</p>
-<h2>Where we supply</h2>
-<p>Shops in Lucknow, Varanasi, Jaipur, Ranchi, Jamshedpur, Gurugram and towns across Uttar Pradesh, Bihar, Jharkhand, Rajasthan and Haryana order from Lugano, along with retailers in 22 states in all.</p></div></section>
-
-<section class="app-teaser"><div class="wrap two">
-<div><p class="eyebrow">For our retailers</p><h2>Order from live stock on the Lugano app</h2>
+<section class="app-band"><div class="wrap split">
+<div><h2>Order from live stock on the Lugano app</h2>
 <p>No more calling to ask what is available. Browse every design with photos, see stock in sets and sizes, place your order from your phone and follow it until it is dispatched.</p>
-<a class="btn gold" href="/ordering-app">How the app helps your shop</a></div>
-<ul class="ticks light"><li>Live stock from our billing system</li><li>Order in sets or single sizes, any time</li><li>Track: Ordered → Packed → Dispatched</li><li>Find a design from a photo</li><li>Order again in one tap</li></ul>
+<ul class="ticks"><li>Live stock from our billing system</li><li>Order in sets or single sizes, any time</li><li>Track: Ordered, Packed, Dispatched</li><li>Find a design from a photo</li><li>Order again in one tap</li></ul>
+<a class="btn light-solid" href="/ordering-app">How the app helps your shop {ICON["arrow"]}</a></div>
+{STOCK_DEMO}
 </div></section>
 
-<section class="wrap"><h2>Start buying in three steps</h2><ol class="steps">
+<section class="wrap sec"><h2>Start buying in three steps</h2><ol class="steps">
 <li><b>Ask for the catalogue.</b> WhatsApp us your shop name, city and what you are looking for.</li>
 <li><b>Get app access.</b> We approve your shop on the Lugano app so you see every design with live stock.</li>
 <li><b>Order and receive.</b> Book sets from your phone or through our salesman; we confirm, pack and dispatch.</li></ol></section>
-{faq_html(HOME_FAQ)}
+
+<section class="wrap sec split">
+<div><h2>Occasion wear for every function</h2>
+<ul class="occasions">
+<li class="o-red">Wedding &amp; baraat</li><li class="o-mehendi">Sangeet &amp; mehendi</li><li class="o-wine">Engagement &amp; reception</li>
+<li class="o-teal">Eid</li><li class="o-marigold">Diwali &amp; festive</li><li class="o-charcoal">Parties &amp; office</li></ul>
+<p>Wedding and baraat, sangeet and mehendi, engagement and reception, Eid, Diwali and festive season, parties and formal office wear: our ranges cover the occasions your customers shop for, from the groom's sherwani to the guest's blazer and the boy's party suit.</p></div>
+<div><h2>Where we supply</h2>
+<ul class="places"><li>Lucknow</li><li>Varanasi</li><li>Jaipur</li><li>Ranchi</li><li>Jamshedpur</li><li>Gurugram</li></ul>
+<p>Shops in Lucknow, Varanasi, Jaipur, Ranchi, Jamshedpur, Gurugram and towns across Uttar Pradesh, Bihar, Jharkhand, Rajasthan and Haryana order from Lugano, along with retailers in 22 states in all.</p></div></section>
+<section class="wrap sec"><h2>Questions retailers ask</h2>{spec([(esc(q), esc(a)) for q, a in HOME_FAQ])}</section>
 {cta_band()}''', extra_ld=[faq_ld(HOME_FAQ)])
 
 # ---------------- Categories ----------------
@@ -341,35 +463,38 @@ PAGES['kids-suits-manufacturer'] = category(
      ("Can I order kids' and men's wear together?", "Yes. One order can mix kids' suits with men's sherwanis, suits and blazers.")],
     [('sherwani-indo-western-manufacturer', 'sherwani &amp; Indo-western'), ('kurta-pajama-jodhpuri-manufacturer', 'kurta pajama &amp; Jodhpuri'), ('blazer-suit-tuxedo-manufacturer', 'blazers &amp; suits')])
 
-# ---------------- App ----------------
 APP_FAQ = [
     ('Who can use the Lugano app?', 'Retail shops that buy from Lugano, and our salesmen. Ask for access on WhatsApp or sign up in the app; our office approves your shop.'),
     ('Do I need to download it from the Play Store?', 'No. Open app.lugano.in/app in Chrome or Safari and add it to your home screen. It works on ordinary Android phones and iPhones, even on slow mobile data.'),
     ('Is the stock in the app real?', "Yes. Stock and bills come from Lugano's billing system through the day, and every order is checked against real stock."),
     ('How fast is an order confirmed?', 'Lugano usually confirms within 2 hours during working hours, and the app shows each step until dispatch.'),
 ]
+APP_WA = wa('Hello Lugano, I would like access to the Lugano ordering app for my shop.\nShop name:\nCity:')
 PAGES['ordering-app'] = page(
     'ordering-app', 'Lugano Orders: Wholesale Ordering App for Retailers',
     "Retailers see live stock of every Lugano design in sets and sizes, order from their phone, find designs by photo and track orders to dispatch. No calls needed.",
-    f'''<section class="hero small"><div class="wrap">
-<p class="eyebrow">For Lugano's retail partners</p>
+    f'''<section class="page-head ink"><div class="wrap split">
+<div><p class="crumb"><a href="/">Lugano</a> / Ordering app</p>
 <h1>The Lugano ordering app: wholesale ordering from live stock</h1>
 <p class="lead">Buying wholesale usually means calls to check stock, orders on paper and no idea when goods will leave. The Lugano app puts our whole range, with live stock, on your phone.</p>
-<div class="btns"><a class="btn gold" href="{BIZ['app']}">Open the app</a>
-<a class="btn ghost" href="{wa('Hello Lugano, I would like access to the Lugano ordering app for my shop.\nShop name:\nCity:')}" rel="nofollow">Ask for access on WhatsApp</a></div></div></section>
-
-<section class="wrap"><h2>Problems it solves for your shop</h2><div class="cards">
-<div class="card"><h3>"Is this design in stock?"</h3><p>Every design shows the sets and sizes we have right now, taken from our billing system. No calls, no waiting for a reply.</p></div>
-<div class="card"><h3>Promised stock that is gone</h3><p>Your order is checked against real stock as you place it, so you are never promised pieces that were sold to someone else.</p></div>
-<div class="card"><h3>Paper orders and mistakes</h3><p>Pick sets or single sizes with big + and − buttons and send the order yourself, at any hour. You get an order number at once.</p></div>
-<div class="card"><h3>"Where is my order?"</h3><p>Follow each order through Ordered, Processing, Goods ready, Packed and Dispatched, with a notification when it moves.</p></div>
-<div class="card"><h3>"What was that design number?"</h3><p>Take a photo or use a WhatsApp forward: Find by photo shows the same design and similar ones in stock. Nothing matches? Send the photo to Lugano.</p></div>
-<div class="card"><h3>Reordering best sellers</h3><p>Order again puts a past order back in your bag with whatever is in stock now, in one tap.</p></div>
-<div class="card"><h3>Too many sizes to scroll through</h3><p>The app learns your shop's usual sizes from what you buy and shows those first.</p></div>
-<div class="card"><h3>Showing designs to customers</h3><p>Browse like an online shop with photos of every colour, shortlist designs, and open lists our salesman shares as a link or PDF.</p></div>
+{actions((BIZ['app'], 'Open the app'), (APP_WA, 'Ask for access on WhatsApp', ' rel="nofollow"', 'wa'))}</div>
+{STOCK_DEMO}
 </div></section>
 
-<section class="wrap two"><div><h2>Works on any phone</h2><ul class="ticks">
+<section class="wrap sec"><h2>Problems it solves for your shop</h2>
+{spec([
+    ('"Is this design in stock?"', 'Every design shows the sets and sizes we have right now, taken from our billing system. No calls, no waiting for a reply.'),
+    ('Promised stock that is gone', 'Your order is checked against real stock as you place it, so you are never promised pieces that were sold to someone else.'),
+    ('Paper orders and mistakes', 'Pick sets or single sizes with big + and − buttons and send the order yourself, at any hour. You get an order number at once.'),
+    ('"Where is my order?"', 'Follow each order through Ordered, Processing, Goods ready, Packed and Dispatched, with a notification when it moves.'),
+    ('"What was that design number?"', 'Take a photo or use a WhatsApp forward: Find by photo shows the same design and similar ones in stock. Nothing matches? Send the photo to Lugano.'),
+    ('Reordering best sellers', 'Order again puts a past order back in your bag with whatever is in stock now, in one tap.'),
+    ('Too many sizes to scroll through', "The app learns your shop's usual sizes from what you buy and shows those first."),
+    ('Showing designs to customers', 'Browse like an online shop with photos of every colour, shortlist designs, and open lists our salesman shares as a link or PDF.'),
+], 'wide')}
+</section>
+
+<section class="wrap sec split"><div><h2>Works on any phone</h2><ul class="ticks">
 <li><b>No app store.</b> Open app.lugano.in/app and add it to your home screen.</li>
 <li><b>Easy sign-in.</b> Continue with Google or Apple, or sign up with your mobile number and we call to confirm.</li>
 <li><b>Light and fast.</b> Built for ordinary Android phones and patchy mobile data, with large text and buttons.</li></ul></div>
@@ -398,13 +523,13 @@ WH_FAQ = [
 PAGES['wholesale'] = page(
     'wholesale', "Wholesale Men's Ethnic Wear Supplier, Delhi | Lugano",
     "Buy men's ethnic, formal and occasion wear wholesale from the maker in Gandhi Nagar, Delhi. Catalogue on request, live stock on our app, dispatch across India.",
-    f'''<section class="hero small"><div class="wrap">
-<p class="eyebrow">Wholesale · Retail partnership</p>
+    f'''<section class="page-head"><div class="wrap">
+<p class="crumb"><a href="/">Lugano</a> / Wholesale</p>
 <h1>Buy men's ethnic &amp; formal wear wholesale from the manufacturer</h1>
 <p class="lead">Lugano supplies menswear shops, wedding stores, boutiques and wholesalers across India. Ask for the catalogue and we will send designs, prices and app access.</p>
-<div class="btns"><a class="btn gold" href="{WA_CAT}" rel="nofollow">Catalogue on request</a>
-<a class="btn ghost" href="mailto:{BIZ['email']}?subject=Wholesale%20enquiry">Email {BIZ['email']}</a></div></div></section>
-<section class="wrap two"><div><h2>Who we work with</h2><ul class="ticks">
+{actions((WA_CAT, 'Catalogue on request'), ('mailto:' + BIZ['email'] + '?subject=Wholesale%20enquiry', 'Email ' + BIZ['email'], '', 'arrow'))}
+</div></section>
+<section class="wrap sec split"><div><h2>Who we work with</h2><ul class="ticks">
 <li><b>Menswear shops</b> stocking ethnic and formal wear.</li>
 <li><b>Wedding and sherwani stores</b> that need groom and family ranges.</li>
 <li><b>Boutiques</b> looking for ready designs in size sets.</li>
@@ -414,11 +539,7 @@ PAGES['wholesale'] = page(
 <li>1,200+ designs in stock across four ranges.</li>
 <li>Access to the <a href="/ordering-app">Lugano ordering app</a> with live stock.</li>
 <li>Order tracking until dispatch, anywhere in India.</li></ul></div></section>
-<section class="wrap"><h2>Our wholesale ranges</h2><div class="cards cats">
-<a class="card link" href="/sherwani-indo-western-manufacturer"><h3>Sherwani &amp; Indo-western</h3><span>See the range →</span></a>
-<a class="card link" href="/kurta-pajama-jodhpuri-manufacturer"><h3>Kurta pajama, Jodhpuri &amp; bandhgala</h3><span>See the range →</span></a>
-<a class="card link" href="/blazer-suit-tuxedo-manufacturer"><h3>Blazers, suits &amp; tuxedos</h3><span>See the range →</span></a>
-<a class="card link" href="/kids-suits-manufacturer"><h3>Kids' suits</h3><span>See the range →</span></a></div></section>
+<section class="wrap sec"><h2>Our wholesale ranges</h2>{chips()}</section>
 {faq_html(WH_FAQ, 'Wholesale questions')}
 {cta_band()}''', crumb='Wholesale', extra_ld=[faq_ld(WH_FAQ)])
 
@@ -426,37 +547,41 @@ PAGES['wholesale'] = page(
 PAGES['contact'] = page(
     'contact', 'Contact Lugano – Gandhi Nagar, Delhi | Wholesale Enquiries',
     "Contact Lugano, men's ethnic and formal wear manufacturer: IX/225, Main Road, Gandhi Nagar, Delhi 110031. Call or WhatsApp +91 97161 45738, email care@lugano.in.",
-    f'''<section class="hero small"><div class="wrap">
-<p class="eyebrow">Contact</p><h1>Contact Lugano, Gandhi Nagar, Delhi</h1>
-<p class="lead">For the catalogue, prices, app access or a visit, the quickest way is WhatsApp.</p></div></section>
-<section class="wrap two"><div class="card"><h2>Address</h2>
-<address><b>{BIZ['legal']}</b><br>{BIZ['street']},<br>{BIZ['city']} {BIZ['pin']}, India</address>
-<p><a class="btn ghost dark" href="{MAP}" rel="noopener">Open in Google Maps</a></p></div>
-<div class="card"><h2>Phone, WhatsApp &amp; email</h2>
-<p><a href="tel:{BIZ['phone']}">{BIZ['phone_display']}</a> (call or WhatsApp)<br><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></p>
-<p><a class="btn gold" href="{WA_CAT}" rel="nofollow">WhatsApp for catalogue</a></p>
-<p class="muted">Already a Lugano customer? <a href="{BIZ['app']}">Open the ordering app</a>.</p></div></section>''',
+    f'''<section class="page-head"><div class="wrap">
+<p class="crumb"><a href="/">Lugano</a> / Contact</p><h1>Contact Lugano, Gandhi Nagar, Delhi</h1>
+<p class="lead">For the catalogue, prices, app access or a visit, the quickest way is WhatsApp.</p>
+{actions()}</div></section>
+<section class="wrap sec">
+{spec([
+    ('WhatsApp &amp; phone', f'<a href="tel:{BIZ["phone"]}">{BIZ["phone_display"]}</a> (call or WhatsApp)'),
+    ('Email', f'<a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a>'),
+    ('Address', f'<address><b>{BIZ["legal"]}</b><br>{BIZ["street"]},<br>{BIZ["city"]} {BIZ["pin"]}, India</address><a href="{MAP}" rel="noopener">Open in Google Maps</a>'),
+    ('Visiting', f'Call ahead on {BIZ["phone_display"]} before you come.'),
+    ('Already a customer?', f'<a href="{BIZ["app"]}">Open the ordering app</a>'),
+])}
+</section>''',
     crumb='Contact', extra_ld=[dict(BUSINESS_LD, **{'@type': 'WholesaleStore'})])
 
 NOT_FOUND = page('404', 'Page not found | Lugano', 'This page does not exist.',
-                 '''<section class="hero small"><div class="wrap"><h1>Page not found</h1>
-<p class="lead">That page doesn't exist. Try our <a href="/">home page</a> or <a href="/wholesale">wholesale page</a>.</p></div></section>''')
+                 f'''<section class="page-head"><div class="wrap"><h1>Page not found</h1>
+<p class="lead">That page doesn't exist. Pick a range below, or go to our <a href="/">home page</a>.</p></div></section>
+<section class="wrap sec">{chips()}</section>''')
 NOT_FOUND = NOT_FOUND.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     for slug, html in PAGES.items():
-        with open(os.path.join(OUT, (slug or 'index') + '.html'), 'w') as f:
+        with open(os.path.join(OUT, (slug or 'index') + '.html'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(html)
-    with open(os.path.join(OUT, '404.html'), 'w') as f:
+    with open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(NOT_FOUND)
     urls = ''.join(
         f'<url><loc>{SITE}/{s}</loc><lastmod>{TODAY}</lastmod></url>' for s in PAGES)
-    with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
+    with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                 + urls + '</urlset>\n')
-    with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
+    with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     for name in ('logo.png', 'wordmark.png'):
         shutil.copy(os.path.join(ROOT, name), os.path.join(OUT, name))

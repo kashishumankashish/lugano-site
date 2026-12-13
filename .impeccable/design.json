@@ -1,0 +1,1285 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T18:00:00+05:30",
+  "title": "Design System: lugano.in",
+  "extensions": {
+    "scope": "lugano.in only: www/style.css and the pages tools/build_www.py generates into www/. The app.lugano.in pages at the repository root (index.html, style.css, privacy.html, terms.html) keep their own look and are not governed by this system.",
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f4f5f8",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#212223",
+          "#3c3d3f",
+          "#5a5b5d",
+          "#797a7d",
+          "#9a9b9d",
+          "#bdbebf",
+          "#e7e8e9"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3d3d3d",
+          "#5b5b5b",
+          "#7a7a7a",
+          "#9b9b9b",
+          "#bebebe",
+          "#e8e8e8"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "oklch(89.2% 0.014 273)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#202126",
+          "#3b3d44",
+          "#585a63",
+          "#777a83",
+          "#999ba3",
+          "#bcbdc3",
+          "#e7e8eb"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "oklch(80.3% 0.026 273)",
+        "tonalRamp": [
+          "#090b10",
+          "#1f212b",
+          "#393c4a",
+          "#565a6a",
+          "#757a8a",
+          "#979ba9",
+          "#babdc8",
+          "#e6e8ed"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "oklch(20.0% 0.020 298)",
+        "tonalRamp": [
+          "#0c0a0f",
+          "#222028",
+          "#3e3b46",
+          "#5c5965",
+          "#7c7885",
+          "#9c99a5",
+          "#bebcc5",
+          "#e8e7eb"
+        ]
+      },
+      "ink-soft": {
+        "role": "primary",
+        "displayName": "Ink Soft",
+        "canonical": "oklch(29.9% 0.026 298)",
+        "tonalRamp": [
+          "#0c0a0f",
+          "#222029",
+          "#3e3b48",
+          "#5c5868",
+          "#7c7788",
+          "#9d99a7",
+          "#bfbcc7",
+          "#e8e7ec"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "oklch(25.2% 0.021 297)",
+        "tonalRamp": [
+          "#0b0a0f",
+          "#222028",
+          "#3e3b46",
+          "#5c5965",
+          "#7b7886",
+          "#9c99a5",
+          "#bebcc5",
+          "#e8e7ec"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "oklch(46.6% 0.024 298)",
+        "tonalRamp": [
+          "#0c0a0f",
+          "#222029",
+          "#3e3b47",
+          "#5c5867",
+          "#7c7787",
+          "#9c99a7",
+          "#bebcc6",
+          "#e8e7ec"
+        ]
+      },
+      "sold-out": {
+        "role": "neutral",
+        "displayName": "Sold Out",
+        "canonical": "oklch(53.4% 0.046 277)",
+        "tonalRamp": [
+          "#090a14",
+          "#1e2031",
+          "#373b53",
+          "#545975",
+          "#737896",
+          "#959ab4",
+          "#b9bdd0",
+          "#e5e7f1"
+        ]
+      },
+      "band": {
+        "role": "primary",
+        "displayName": "Band",
+        "canonical": "oklch(17.7% 0.019 300)",
+        "tonalRamp": [
+          "#0c0a0e",
+          "#222027",
+          "#3e3b45",
+          "#5c5964",
+          "#7c7884",
+          "#9d99a4",
+          "#bfbcc4",
+          "#e8e7eb"
+        ]
+      },
+      "band-deep": {
+        "role": "primary",
+        "displayName": "Band Deep",
+        "canonical": "oklch(14.6% 0.015 298)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#222126",
+          "#3e3c44",
+          "#5c5963",
+          "#7b7982",
+          "#9c9aa3",
+          "#bebcc3",
+          "#e8e7eb"
+        ]
+      },
+      "on-band": {
+        "role": "primary",
+        "displayName": "On-Band",
+        "canonical": "oklch(93.4% 0.014 304)",
+        "tonalRamp": [
+          "#0c0b0d",
+          "#232126",
+          "#3e3c43",
+          "#5c5961",
+          "#7c7881",
+          "#9d9aa1",
+          "#bfbcc2",
+          "#e8e7ea"
+        ]
+      },
+      "on-band-soft": {
+        "role": "primary",
+        "displayName": "On-Band Soft",
+        "canonical": "oklch(77.8% 0.027 300)",
+        "tonalRamp": [
+          "#0c0a10",
+          "#23202a",
+          "#3f3a48",
+          "#5d5868",
+          "#7d7789",
+          "#9d98a8",
+          "#bfbbc7",
+          "#e8e7ed"
+        ]
+      },
+      "fine-print": {
+        "role": "neutral",
+        "displayName": "Fine Print",
+        "canonical": "oklch(63.7% 0.032 301)",
+        "tonalRamp": [
+          "#0c0a10",
+          "#231f2b",
+          "#3f3a4a",
+          "#5e576a",
+          "#7d768b",
+          "#9e98aa",
+          "#bfbbc8",
+          "#e9e6ed"
+        ]
+      },
+      "light-solid-hover": {
+        "role": "neutral",
+        "displayName": "Light Solid Hover",
+        "canonical": "oklch(93.2% 0.011 275)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#202125",
+          "#3b3d42",
+          "#595a61",
+          "#787a81",
+          "#999ba1",
+          "#bcbdc2",
+          "#e7e8ea"
+        ]
+      },
+      "shadow-ink": {
+        "role": "primary",
+        "displayName": "Shadow Ink",
+        "canonical": "oklch(17.2% 0.023 334)",
+        "tonalRamp": [
+          "#0e0a0d",
+          "#271f25",
+          "#443942",
+          "#635660",
+          "#837580",
+          "#a397a0",
+          "#c4bbc1",
+          "#ebe6ea"
+        ]
+      },
+      "shade-black": {
+        "role": "neutral",
+        "displayName": "Shade Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3d3d3d",
+          "#5b5b5b",
+          "#7a7a7a",
+          "#9b9b9b",
+          "#bebebe",
+          "#e8e8e8"
+        ]
+      },
+      "whatsapp-green": {
+        "role": "secondary",
+        "displayName": "WhatsApp Green",
+        "canonical": "oklch(50.8% 0.125 152)",
+        "tonalRamp": [
+          "#001004",
+          "#022a11",
+          "#004b22",
+          "#156c38",
+          "#348f53",
+          "#66ae7a",
+          "#9acca6",
+          "#d6f0dc"
+        ]
+      },
+      "whatsapp-green-deep": {
+        "role": "secondary",
+        "displayName": "WhatsApp Green Deep",
+        "canonical": "oklch(44.6% 0.115 150)",
+        "tonalRamp": [
+          "#001003",
+          "#012a0e",
+          "#074a20",
+          "#1c6c36",
+          "#418d54",
+          "#6eac7b",
+          "#9fcba6",
+          "#d9efdc"
+        ]
+      },
+      "whatsapp-mist": {
+        "role": "secondary",
+        "displayName": "WhatsApp Mist",
+        "canonical": "oklch(95.5% 0.018 161)",
+        "tonalRamp": [
+          "#080c0a",
+          "#1c2420",
+          "#36403a",
+          "#525e57",
+          "#717e77",
+          "#939e98",
+          "#b8c0bb",
+          "#e5e9e7"
+        ]
+      },
+      "ruby-cloth": {
+        "role": "tertiary",
+        "displayName": "Ruby Cloth",
+        "canonical": "oklch(41.3% 0.156 16)",
+        "tonalRamp": [
+          "#1e0004",
+          "#460010",
+          "#750522",
+          "#9f273b",
+          "#c54b59",
+          "#e1777e",
+          "#f4a5a9",
+          "#fedfe0"
+        ]
+      },
+      "ruby-print-soft": {
+        "role": "tertiary",
+        "displayName": "Ruby Print Soft",
+        "canonical": "oklch(91.2% 0.034 2)",
+        "tonalRamp": [
+          "#11080b",
+          "#2c1d21",
+          "#4b363c",
+          "#6c5359",
+          "#8d7279",
+          "#ac949a",
+          "#cab8bc",
+          "#eee5e7"
+        ]
+      },
+      "emerald-cloth": {
+        "role": "tertiary",
+        "displayName": "Emerald Cloth",
+        "canonical": "oklch(42.9% 0.085 166)",
+        "tonalRamp": [
+          "#000f08",
+          "#01291c",
+          "#084935",
+          "#1d6a50",
+          "#428a6f",
+          "#6faa91",
+          "#9fc9b6",
+          "#d9eee4"
+        ]
+      },
+      "emerald-print-soft": {
+        "role": "tertiary",
+        "displayName": "Emerald Print Soft",
+        "canonical": "oklch(92.2% 0.038 172)",
+        "tonalRamp": [
+          "#040e0a",
+          "#142620",
+          "#2a433b",
+          "#456258",
+          "#648277",
+          "#88a299",
+          "#b0c3bc",
+          "#e1eae7"
+        ]
+      },
+      "ink-black-cloth": {
+        "role": "tertiary",
+        "displayName": "Ink Black Cloth",
+        "canonical": "oklch(19.5% 0.010 295)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#222125",
+          "#3d3c41",
+          "#5b5a60",
+          "#7a7980",
+          "#9b9aa0",
+          "#bebdc1",
+          "#e8e7ea"
+        ]
+      },
+      "black-print-soft": {
+        "role": "tertiary",
+        "displayName": "Black Print Soft",
+        "canonical": "oklch(89.0% 0.011 280)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#212125",
+          "#3c3d42",
+          "#595a61",
+          "#797a81",
+          "#9a9ba1",
+          "#bdbdc2",
+          "#e7e8ea"
+        ]
+      },
+      "saffron-cloth": {
+        "role": "tertiary",
+        "displayName": "Saffron Cloth",
+        "canonical": "oklch(71.9% 0.151 69)",
+        "tonalRamp": [
+          "#140800",
+          "#321c00",
+          "#563504",
+          "#7e4f08",
+          "#a76c1a",
+          "#ce8b35",
+          "#e4b37d",
+          "#fce3c8"
+        ]
+      },
+      "saffron-ink": {
+        "role": "tertiary",
+        "displayName": "Saffron Ink",
+        "canonical": "oklch(22.5% 0.049 70)",
+        "tonalRamp": [
+          "#110903",
+          "#2c1f0f",
+          "#4c3923",
+          "#6d563c",
+          "#8d765b",
+          "#ac9780",
+          "#cabbaa",
+          "#eee6de"
+        ]
+      },
+      "saffron-print-soft": {
+        "role": "tertiary",
+        "displayName": "Saffron Print Soft",
+        "canonical": "oklch(30.3% 0.055 85)",
+        "tonalRamp": [
+          "#100a02",
+          "#2a200a",
+          "#493b1d",
+          "#695936",
+          "#897855",
+          "#a99a7b",
+          "#c7bda6",
+          "#ede7dc"
+        ]
+      },
+      "saffron-stitch": {
+        "role": "tertiary",
+        "displayName": "Saffron Stitch",
+        "canonical": "oklch(22.3% 0.037 86)",
+        "tonalRamp": [
+          "#0e0b04",
+          "#272113",
+          "#453c28",
+          "#645a43",
+          "#847961",
+          "#a49a85",
+          "#c4bdae",
+          "#ebe7e0"
+        ]
+      },
+      "saffron-weave-shade": {
+        "role": "tertiary",
+        "displayName": "Saffron Weave Shade",
+        "canonical": "oklch(34.5% 0.074 73)",
+        "tonalRamp": [
+          "#130900",
+          "#301d01",
+          "#52370f",
+          "#745428",
+          "#957348",
+          "#b39670",
+          "#d0ba9f",
+          "#f1e6d8"
+        ]
+      },
+      "zari-gold": {
+        "role": "tertiary",
+        "displayName": "Zari Gold",
+        "canonical": "oklch(83.5% 0.107 88)",
+        "tonalRamp": [
+          "#110a00",
+          "#2b2001",
+          "#4c3a07",
+          "#70570d",
+          "#95761f",
+          "#b39856",
+          "#cfbc8e",
+          "#f1e7d0"
+        ]
+      },
+      "thread-gold": {
+        "role": "neutral",
+        "displayName": "Thread Gold",
+        "canonical": "oklch(88.8% 0.078 86)",
+        "tonalRamp": [
+          "#110a00",
+          "#2c1f01",
+          "#4d3a06",
+          "#6e5721",
+          "#8f7742",
+          "#ae996c",
+          "#cbbc9c",
+          "#efe7d7"
+        ]
+      },
+      "ruby-band": {
+        "role": "tertiary",
+        "displayName": "Ruby Band",
+        "canonical": "oklch(27.8% 0.100 15)",
+        "tonalRamp": [
+          "#1a0306",
+          "#3c1017",
+          "#64262e",
+          "#8a4149",
+          "#ad6067",
+          "#ca868b",
+          "#e2afb1",
+          "#fbe0e1"
+        ]
+      },
+      "ruby-band-deep": {
+        "role": "tertiary",
+        "displayName": "Ruby Band Deep",
+        "canonical": "oklch(19.1% 0.064 10)",
+        "tonalRamp": [
+          "#150608",
+          "#34181c",
+          "#573036",
+          "#7a4b52",
+          "#9c6b71",
+          "#ba8e93",
+          "#d5b4b8",
+          "#f4e3e5"
+        ]
+      },
+      "on-ruby-band": {
+        "role": "tertiary",
+        "displayName": "On-Ruby Band",
+        "canonical": "oklch(93.2% 0.022 360)",
+        "tonalRamp": [
+          "#0f090b",
+          "#281f21",
+          "#46393d",
+          "#66565a",
+          "#86757a",
+          "#a6979b",
+          "#c5babd",
+          "#ece6e8"
+        ]
+      },
+      "on-ruby-band-soft": {
+        "role": "tertiary",
+        "displayName": "On-Ruby Band Soft",
+        "canonical": "oklch(80.3% 0.046 1)",
+        "tonalRamp": [
+          "#12080b",
+          "#2e1b21",
+          "#4f343c",
+          "#715059",
+          "#926f79",
+          "#b1929a",
+          "#ceb7bd",
+          "#f0e4e7"
+        ]
+      },
+      "emerald-band": {
+        "role": "tertiary",
+        "displayName": "Emerald Band",
+        "canonical": "oklch(30.5% 0.057 169)",
+        "tonalRamp": [
+          "#010f09",
+          "#0a281e",
+          "#1e4639",
+          "#386555",
+          "#578675",
+          "#7ea696",
+          "#a9c5ba",
+          "#ddece6"
+        ]
+      },
+      "emerald-band-deep": {
+        "role": "tertiary",
+        "displayName": "Emerald Band Deep",
+        "canonical": "oklch(21.4% 0.039 171)",
+        "tonalRamp": [
+          "#040e0a",
+          "#132620",
+          "#29433b",
+          "#446258",
+          "#638277",
+          "#87a299",
+          "#afc3bc",
+          "#e1ebe7"
+        ]
+      },
+      "on-emerald-band": {
+        "role": "tertiary",
+        "displayName": "On-Emerald Band",
+        "canonical": "oklch(94.8% 0.022 172)",
+        "tonalRamp": [
+          "#070d0b",
+          "#1a2421",
+          "#33413c",
+          "#4f5f59",
+          "#6e7f79",
+          "#909f9a",
+          "#b6c1bd",
+          "#e4e9e7"
+        ]
+      },
+      "on-emerald-band-soft": {
+        "role": "tertiary",
+        "displayName": "On-Emerald Band Soft",
+        "canonical": "oklch(82.3% 0.044 172)",
+        "tonalRamp": [
+          "#030e0a",
+          "#112620",
+          "#26443b",
+          "#406358",
+          "#5f8377",
+          "#84a399",
+          "#adc4bc",
+          "#e0ebe7"
+        ]
+      },
+      "black-band-deep": {
+        "role": "tertiary",
+        "displayName": "Black Band Deep",
+        "canonical": "oklch(14.8% 0.009 297)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#222124",
+          "#3d3c41",
+          "#5b5a5f",
+          "#7b797f",
+          "#9c9a9f",
+          "#bebdc1",
+          "#e8e7e9"
+        ]
+      },
+      "saffron-band": {
+        "role": "tertiary",
+        "displayName": "Saffron Band",
+        "canonical": "oklch(28.9% 0.062 67)",
+        "tonalRamp": [
+          "#130901",
+          "#2f1d09",
+          "#51371b",
+          "#725434",
+          "#937353",
+          "#b29679",
+          "#cebaa5",
+          "#f1e6db"
+        ]
+      },
+      "saffron-band-deep": {
+        "role": "tertiary",
+        "displayName": "Saffron Band Deep",
+        "canonical": "oklch(20.4% 0.042 70)",
+        "tonalRamp": [
+          "#100a04",
+          "#2b1f12",
+          "#4a3a27",
+          "#6a5741",
+          "#8b765f",
+          "#aa9884",
+          "#c9bbad",
+          "#eee7df"
+        ]
+      },
+      "on-saffron-band": {
+        "role": "tertiary",
+        "displayName": "On-Saffron Band",
+        "canonical": "oklch(94.8% 0.037 81)",
+        "tonalRamp": [
+          "#0f0a04",
+          "#282013",
+          "#463b29",
+          "#665943",
+          "#867862",
+          "#a69a86",
+          "#c5bdae",
+          "#ece7e0"
+        ]
+      },
+      "on-saffron-band-soft": {
+        "role": "tertiary",
+        "displayName": "On-Saffron Band Soft",
+        "canonical": "oklch(82.6% 0.060 78)",
+        "tonalRamp": [
+          "#110a01",
+          "#2d1f08",
+          "#4d391a",
+          "#6d5733",
+          "#8e7652",
+          "#ad9878",
+          "#cbbba5",
+          "#efe7db"
+        ]
+      },
+      "occasion-red": {
+        "role": "tertiary",
+        "displayName": "Occasion Red",
+        "canonical": "oklch(46.0% 0.169 22)",
+        "tonalRamp": [
+          "#1e0002",
+          "#46000a",
+          "#750619",
+          "#a51e2d",
+          "#cb454c",
+          "#e77373",
+          "#f8a3a1",
+          "#fee0de"
+        ]
+      },
+      "occasion-mehendi": {
+        "role": "tertiary",
+        "displayName": "Mehendi",
+        "canonical": "oklch(50.7% 0.113 126)",
+        "tonalRamp": [
+          "#070e00",
+          "#1a2601",
+          "#324507",
+          "#4b650e",
+          "#6a8635",
+          "#8da663",
+          "#b3c697",
+          "#e2ecd4"
+        ]
+      },
+      "occasion-wine": {
+        "role": "tertiary",
+        "displayName": "Wine",
+        "canonical": "oklch(33.2% 0.104 355)",
+        "tonalRamp": [
+          "#19030c",
+          "#3b0f23",
+          "#61243f",
+          "#873f5d",
+          "#aa5f7d",
+          "#c8849e",
+          "#e0aebf",
+          "#fae0e9"
+        ]
+      },
+      "occasion-teal": {
+        "role": "tertiary",
+        "displayName": "Teal",
+        "canonical": "oklch(46.2% 0.074 177)",
+        "tonalRamp": [
+          "#000f0b",
+          "#022821",
+          "#0b473d",
+          "#20685a",
+          "#44897a",
+          "#70a99b",
+          "#a0c8bd",
+          "#d9ede8"
+        ]
+      },
+      "occasion-marigold": {
+        "role": "tertiary",
+        "displayName": "Marigold",
+        "canonical": "oklch(66.0% 0.155 55)",
+        "tonalRamp": [
+          "#160700",
+          "#371801",
+          "#5e2f05",
+          "#89470b",
+          "#b85f03",
+          "#d98343",
+          "#edae84",
+          "#fee2d0"
+        ]
+      },
+      "occasion-charcoal": {
+        "role": "tertiary",
+        "displayName": "Charcoal",
+        "canonical": "oklch(30.2% 0.019 272)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#1f2128",
+          "#3a3d46",
+          "#575a66",
+          "#767a86",
+          "#989ba5",
+          "#bbbdc5",
+          "#e6e8ec"
+        ]
+      }
+    },
+    "toneSystem": [
+      {
+        "class": "t-maroon",
+        "c": "#8c0f2c",
+        "on": "#ffffff",
+        "onSoft": "#f7d9e0",
+        "range": "Sherwani & Indo-western",
+        "name": "Ruby"
+      },
+      {
+        "class": "t-green",
+        "c": "#0b5e45",
+        "on": "#ffffff",
+        "onSoft": "#cdeee2",
+        "range": "Kurta pajama & Jodhpuri",
+        "name": "Emerald"
+      },
+      {
+        "class": "t-black",
+        "c": "#151419",
+        "on": "#ffffff",
+        "onSoft": "#d9dae2",
+        "range": "Blazers, suits & tuxedos",
+        "name": "Ink black"
+      },
+      {
+        "class": "t-mustard",
+        "c": "#e0901a",
+        "on": "#2a1700",
+        "onSoft": "#3b2c08",
+        "range": "Kids' suits",
+        "name": "Saffron"
+      }
+    ],
+    "occasionSystem": [
+      {
+        "class": "o-red",
+        "o": "#a1192a",
+        "occasion": "Wedding & baraat"
+      },
+      {
+        "class": "o-mehendi",
+        "o": "#55701d",
+        "occasion": "Sangeet & mehendi"
+      },
+      {
+        "class": "o-wine",
+        "o": "#5c1838",
+        "occasion": "Engagement & reception"
+      },
+      {
+        "class": "o-teal",
+        "o": "#1d6658",
+        "occasion": "Eid"
+      },
+      {
+        "class": "o-marigold",
+        "o": "#d8741a",
+        "occasion": "Diwali & festive"
+      },
+      {
+        "class": "o-charcoal",
+        "o": "#2b2e38",
+        "occasion": "Parties & office"
+      }
+    ],
+    "textures": [
+      {
+        "name": "pink",
+        "value": "conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%",
+        "purpose": "Mask: pinked (zig-zag) bottom edge on chips, set tags, occasion swatches and range page heads."
+      },
+      {
+        "name": "pink-top",
+        "value": "conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%",
+        "purpose": "Mask: pinked top edge on the closing band."
+      },
+      {
+        "name": "weave",
+        "value": "repeating-linear-gradient(45deg,rgb(255 255 255/.075) 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(-45deg,rgb(0 0 0/.17) 0 1.5px,transparent 1.5px 6px)",
+        "purpose": "Twill over chips and occasion swatches. Saffron chips swap in white .12 and rgb(80 50 0/.18)."
+      },
+      {
+        "name": "twill",
+        "value": "repeating-linear-gradient(45deg,rgb(255 255 255/.07) 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(-45deg,rgb(0 0 0/.16) 0 1.5px,transparent 1.5px 6px)",
+        "purpose": "Plain twill on set tags; range heads at .06/.14."
+      },
+      {
+        "name": "sheen",
+        "value": "linear-gradient(115deg,transparent 28%,rgb(255 255 255/.13) 44%,transparent 62%),linear-gradient(180deg,rgb(255 255 255/.06),transparent 40%,rgb(0 0 0/.22))",
+        "purpose": "Light catching the cloth: highlight band plus top-to-bottom shading, over the weave."
+      },
+      {
+        "name": "zari",
+        "value": "SVG data URI, 22x12 tile: two 1px #e6c574 rules at y 1.5 and 10.5, a lozenge filled #e6c574 at 35%, 1.1px beads at each end; repeat-x",
+        "purpose": "Zari border: 16px from the top of large chips (not mini, swatch or photo); a 12px band 22px above the pinked bottom of range heads at .9 opacity, brightness(.45) on saffron."
+      },
+      {
+        "name": "grain",
+        "value": "SVG data URI, 180px feTurbulence fractalNoise baseFrequency .9, 2 octaves, colour matrix to rgb(.11 .14 .32) at alpha .05",
+        "purpose": "Faint ink-tinted paper grain on body background."
+      },
+      {
+        "name": "running-stitch",
+        "value": ".chip::after{inset:8px 8px 14px;border:1.5px dashed rgb(255 255 255/.32);border-bottom:0;border-radius:2px}",
+        "purpose": "Stitch inside the edge of large chips; rgb(35 26 5/.35) on saffron; hidden on mini, swatch and photo chips."
+      }
+    ],
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page h1."
+      },
+      "display-hero": {
+        "displayName": "Display Hero",
+        "purpose": "Home hero h1 from 980px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 in cards and items; 1rem in footer columns; 1.05rem set caption title."
+      },
+      "chip-name": {
+        "displayName": "Chip Name",
+        "purpose": "Range name printed on a cloth chip, 1px 25% black text shadow on dark cloth; none on saffron."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one paragraph under a page h1, max 62ch, Ink Soft."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running copy, 56 to 68ch measures."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Range-item descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons (16px), dock, header WhatsApp, nav, city tags, spec labels, FAQ questions."
+      },
+      "size-run": {
+        "displayName": "Size Run",
+        "purpose": "Tabular size numbers under a chip from 700px; 15px on range heads; occasion labels at 14px 600."
+      },
+      "size-run-mobile": {
+        "displayName": "Size Run (mobile)",
+        "purpose": "Size run under 700px."
+      },
+      "size-tag": {
+        "displayName": "Size Tag",
+        "purpose": "Figures on the set illustration's tags."
+      },
+      "facts": {
+        "displayName": "Facts",
+        "purpose": "Home facts line at 980px and up, single line; 14px below."
+      },
+      "fine": {
+        "displayName": "Fine",
+        "purpose": "Footer fine print and stock illustration sub-line."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Stock illustration caption."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "In-stock and sold-out marks in stock size cells."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cloth-lift",
+        "value": "filter: drop-shadow(0 14px 18px rgb(22 12 20/.20)) drop-shadow(0 2px 3px rgb(22 12 20/.12))",
+        "purpose": "Chip groups (.hero-chips, .sec > .chips, .fan) lifting off the paper in a warm aubergine tint; follows the pinked mask."
+      },
+      {
+        "name": "stock-card",
+        "value": "0 20px 40px -20px rgb(0 0 0/.55)",
+        "purpose": "The stock illustration card on the dark app band."
+      },
+      {
+        "name": "chip-name",
+        "value": "text-shadow: 0 1px 0 rgb(0 0 0/.25)",
+        "purpose": "Chip names on dark cloth; none on mustard."
+      },
+      {
+        "name": "nav-current",
+        "value": "inset 0 -2px 0 #fff",
+        "purpose": "Current-page underline in the header plate."
+      },
+      {
+        "name": "dot-ring",
+        "value": "0 0 0 1px rgb(255 255 255/.45)",
+        "purpose": "Ring around range dots on band grounds."
+      }
+    ],
+    "tilts": [
+      {
+        "name": "hero-chips",
+        "value": "-1.2deg; .8deg + 10px down; .6deg; -.9deg + 10px down",
+        "purpose": "Home hero chips at rest from 980px; removed under reduced motion."
+      },
+      {
+        "name": "fan",
+        "value": "back -9deg, translate -46px 14px, brightness .72; middle 6deg, translate 34px 8px, brightness 1.22 saturate .9; front -1.5deg",
+        "purpose": "Three-swatch fan on range page heads from 1020px."
+      }
+    ],
+    "focus": {
+      "value": "3px solid #e0901a",
+      "offset": "2px",
+      "radius": "2px"
+    },
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Site-wide ease-out for chip lift, chip deal, FAQ plus, dock slide."
+      },
+      {
+        "name": "chip-deal",
+        "value": "deal .9s var(--ease) backwards; stagger 70ms; from translateY(-18px) rotate(-2deg) opacity .15",
+        "purpose": "Home hero chips dealt onto the card on load."
+      },
+      {
+        "name": "chip-lift",
+        "value": "transform .5s var(--ease); translateY(-6px); rotate 0deg",
+        "purpose": "Linked chip hover: lifts and straightens."
+      },
+      {
+        "name": "faq-toggle",
+        "value": "transform .3s var(--ease)",
+        "purpose": "FAQ plus turning to minus."
+      },
+      {
+        "name": "dock-away",
+        "value": "transform .35s var(--ease); translateY(100%)",
+        "purpose": "Phone dock slides away when another call to action is on screen."
+      },
+      {
+        "name": "button-colour",
+        "value": "background .2s, border-color .2s, color .2s",
+        "purpose": "Button hover; colour only."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce disables chip animation, transition and hero tilt",
+        "purpose": "Accessibility."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "btn-stack",
+        "value": "520px"
+      },
+      {
+        "name": "items-2",
+        "value": "620px"
+      },
+      {
+        "name": "gutter",
+        "value": "700px"
+      },
+      {
+        "name": "spec-grid",
+        "value": "760px"
+      },
+      {
+        "name": "steps-footer",
+        "value": "860px"
+      },
+      {
+        "name": "desktop",
+        "value": "900px"
+      },
+      {
+        "name": "hero-grid",
+        "value": "980px"
+      },
+      {
+        "name": "items-4",
+        "value": "1000px"
+      },
+      {
+        "name": "range-fan",
+        "value": "1020px"
+      },
+      {
+        "name": "nav-inline",
+        "value": "1100px"
+      }
+    ],
+    "bandSystem": {
+      "purpose": "Body class p-<tone> on range pages re-sets --band, --band-2, --on-band, --on-band-2 so the header plate, closing band and footer are a deep shade of the page's own cloth. Other pages use the default.",
+      "default": {
+        "band": "#120f18",
+        "band2": "#0b0910",
+        "onBand": "#ebe7f1",
+        "onBand2": "#b9b3c6"
+      },
+      "tones": [
+        {
+          "class": "p-maroon",
+          "band": "#4e0818",
+          "band2": "#2a040d",
+          "onBand": "#f6e3e8",
+          "onBand2": "#d9b3bd"
+        },
+        {
+          "class": "p-green",
+          "band": "#05382a",
+          "band2": "#021f17",
+          "onBand": "#e0f3ec",
+          "onBand2": "#a9cfc2"
+        },
+        {
+          "class": "p-black",
+          "band": "#151419",
+          "band2": "#0b0a0e",
+          "onBand": "#ebe7f1",
+          "onBand2": "#b9b3c6"
+        },
+        {
+          "class": "p-mustard",
+          "band": "#3f2402",
+          "band2": "#231301",
+          "onBand": "#fbecd3",
+          "onBand2": "#dcc29b"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "WhatsApp Button",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "Primary action on every screen: opens WhatsApp to ask for the catalogue.",
+      "html": "<a class=\"ds-btn ds-btn-wa\" href=\"#\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z\"/><path d=\"M9 9.2c.2 2.5 3 5.3 5.6 5.6l1.2-1.3-1.9-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-1.9z\"/></svg>Get the catalogue on WhatsApp</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 20px;border-radius:6px;font:700 16px/1.2 Archivo,system-ui,sans-serif;text-decoration:none;border:1.5px solid transparent;transition:background .2s,border-color .2s,color .2s}.ds-i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-btn-wa{background:#17793f;color:#fff}.ds-btn-wa:hover{background:#12652f}.ds-btn-wa:active{background:#12652f}.ds-btn-wa:focus-visible{outline:3px solid #e0901a;outline-offset:2px}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action (call, open the app): ink outline that fills on hover.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z\"/></svg>Call +91 97161 45738</a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 20px;border-radius:6px;font:700 16px/1.2 Archivo,system-ui,sans-serif;text-decoration:none;border:1.5px solid #17141e;color:#17141e;background:transparent;transition:background .2s,color .2s}.ds-i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-btn-line:hover,.ds-btn-line:active{background:#17141e;color:#fff}.ds-btn-line:focus-visible{outline:3px solid #e0901a;outline-offset:2px}"
+    },
+    {
+      "name": "Header Plate",
+      "kind": "nav",
+      "refersTo": "header-plate",
+      "description": "Sticky near-black band plate (dyed in the range cloth on range pages) with wordmark, nav with cloth dots, and the compact WhatsApp button.",
+      "html": "<header class=\"ds-plate\"><span class=\"ds-brand\">LUGANO</span><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\"><i class=\"ds-dot\" style=\"background:#8c0f2c\"></i>Sherwani</a><a href=\"#\"><i class=\"ds-dot\" style=\"background:#0b5e45\"></i>Kurta pajama</a><a href=\"#\"><i class=\"ds-dot\" style=\"background:#151419\"></i>Blazers</a><a href=\"#\"><i class=\"ds-dot\" style=\"background:#e0901a\"></i>Kids</a></nav><a class=\"ds-plate-wa\" href=\"#\">WhatsApp</a></header>",
+      "css": ".ds-plate{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;min-height:60px;padding:0 20px;background:#120f18;font-family:Archivo,system-ui,sans-serif}.ds-brand{color:#fff;font-weight:800;letter-spacing:.08em;margin-right:auto}.ds-nav{display:flex;gap:2px}.ds-nav a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;color:#ebe7f1;font-size:15px;font-weight:500;padding:7px 8px;border-radius:4px}.ds-nav a:hover{background:rgb(255 255 255/.08)}.ds-nav a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -2px 0 #fff;border-radius:0}.ds-nav a:focus-visible,.ds-plate-wa:focus-visible{outline:3px solid #e0901a;outline-offset:2px}.ds-dot{display:inline-block;width:10px;height:10px;border-radius:2px;box-shadow:0 0 0 1px rgb(255 255 255/.45)}.ds-plate-wa{background:#17793f;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 14px;border-radius:6px}.ds-plate-wa:hover,.ds-plate-wa:active{background:#12652f}"
+    },
+    {
+      "name": "Range Chip",
+      "kind": "card",
+      "refersTo": "range-chip",
+      "description": "Signature: a pinked swatch of cloth with zari border, weave, sheen, running stitch, the range name and its size run, lifted off the paper.",
+      "html": "<div class=\"ds-chips\"><a class=\"ds-chip\" href=\"#\"><span class=\"ds-chip-name\">Sherwani &amp; Indo-western</span><span class=\"ds-sizes\"><span>34</span><span>36</span><span>38</span><span>40</span><span>42</span><span>44</span><span>46</span><span>48</span></span></a></div>",
+      "css": ".ds-chips{display:inline-block;filter:drop-shadow(0 14px 18px rgb(22 12 20/.20)) drop-shadow(0 2px 3px rgb(22 12 20/.12))}.ds-chip{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;width:240px;aspect-ratio:1/1.05;padding:20px 20px 28px;background:#8c0f2c;color:#fff;text-decoration:none;font-family:Archivo,system-ui,sans-serif;rotate:-1.2deg;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;transition:transform .5s cubic-bezier(.16,1,.3,1),rotate .5s cubic-bezier(.16,1,.3,1)}.ds-chip::before{content:\"\";position:absolute;inset:0;z-index:-1;opacity:.9;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12' viewBox='0 0 22 12'%3E%3Cg fill='none' stroke='%23e6c574' stroke-width='1'%3E%3Cpath d='M0 1.5h22M0 10.5h22'/%3E%3Cpath d='M11 3.2l2.8 2.8L11 8.8 8.2 6z' fill='%23e6c574' fill-opacity='.35'/%3E%3C/g%3E%3Cg fill='%23e6c574'%3E%3Ccircle cx='0' cy='6' r='1.1'/%3E%3Ccircle cx='22' cy='6' r='1.1'/%3E%3C/g%3E%3C/svg%3E\") repeat-x 0 16px/22px 12px,linear-gradient(115deg,transparent 28%,rgb(255 255 255/.13) 44%,transparent 62%),linear-gradient(180deg,rgb(255 255 255/.06),transparent 40%,rgb(0 0 0/.22)),repeating-linear-gradient(45deg,rgb(255 255 255/.075) 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(-45deg,rgb(0 0 0/.17) 0 1.5px,transparent 1.5px 6px);transition:opacity .4s}.ds-chip::after{content:\"\";position:absolute;inset:8px 8px 14px;border:1.5px dashed rgb(255 255 255/.32);border-bottom:0;border-radius:2px;pointer-events:none}.ds-chip:hover{transform:translateY(-6px);rotate:0deg}.ds-chip:hover::before{opacity:1}.ds-chip:active{transform:translateY(-3px)}.ds-chip:focus-visible{outline:3px solid #e0901a;outline-offset:2px}.ds-chip-name{font-weight:800;font-size:1.45rem;line-height:1.15;letter-spacing:-.015em;text-shadow:0 1px 0 rgb(0 0 0/.25)}.ds-sizes{display:flex;justify-content:space-between;gap:2px;border-top:1px solid currentColor;padding-top:8px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.9}"
+    },
+    {
+      "name": "Occasion Swatches and City Tags",
+      "kind": "chip",
+      "refersTo": "occasion-swatch",
+      "description": "Occasions as small pinked swatches of cloth in six occasion colours; supply cities as printed white tags.",
+      "html": "<div class=\"ds-oc\"><ul class=\"ds-occ\"><li style=\"--o:#a1192a\">Wedding &amp; baraat</li><li style=\"--o:#55701d\">Sangeet &amp; mehendi</li><li style=\"--o:#5c1838\">Engagement &amp; reception</li><li style=\"--o:#1d6658\">Eid</li><li style=\"--o:#d8741a\">Diwali &amp; festive</li><li style=\"--o:#2b2e38\">Parties &amp; office</li></ul><ul class=\"ds-places\"><li>Lucknow</li><li>Varanasi</li><li>Jaipur</li></ul></div>",
+      "css": ".ds-oc{font-family:Archivo,system-ui,sans-serif;max-width:420px}.ds-occ{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}.ds-occ li{font-size:14px;font-weight:600;color:#17141e;line-height:1.3}.ds-occ li::before{content:\"\";display:block;aspect-ratio:16/11;margin-bottom:8px;background:linear-gradient(115deg,transparent 28%,rgb(255 255 255/.13) 44%,transparent 62%),linear-gradient(180deg,rgb(255 255 255/.06),transparent 40%,rgb(0 0 0/.22)),repeating-linear-gradient(45deg,rgb(255 255 255/.075) 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(-45deg,rgb(0 0 0/.17) 0 1.5px,transparent 1.5px 6px),var(--o);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}.ds-places{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.ds-places li{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8dbe5;border-radius:4px;padding:7px 12px;font-weight:600;font-size:15px;color:#17141e}.ds-places li::before{content:\"\";width:7px;height:7px;border-radius:50%;background:#17141e}"
+    },
+    {
+      "name": "Spec Block",
+      "kind": "custom",
+      "refersTo": "spec-block",
+      "description": "Facts as ruled lines, label left and fact right, in place of icon cards.",
+      "html": "<dl class=\"ds-spec\"><div class=\"ds-spec-row\"><dt>Sizes</dt><dd>34 to 48, sold as a set of sizes per colour.</dd></div><div class=\"ds-spec-row\"><dt>Delivery</dt><dd>Dispatched across India.</dd></div></dl>",
+      "css": ".ds-spec{margin:0;border-top:2px solid #17141e;font:400 17px/1.6 Archivo,system-ui,sans-serif;color:#23202b}.ds-spec-row{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:4px 32px;padding:20px 0;border-bottom:1px solid #d8dbe5}.ds-spec dt{font-weight:700;color:#17141e;font-size:1.02rem}.ds-spec dd{margin:0;max-width:64ch}"
+    },
+    {
+      "name": "Step Card",
+      "kind": "card",
+      "refersTo": "step-card",
+      "description": "Numbered white card for the three steps to start ordering.",
+      "html": "<ol class=\"ds-steps\"><li><b>Ask for the catalogue</b> on WhatsApp with your shop name and city.</li></ol>",
+      "css": ".ds-steps{counter-reset:s;list-style:none;padding:0;margin:0;font:400 17px/1.6 Archivo,system-ui,sans-serif;color:#23202b}.ds-steps li{counter-increment:s;background:#fff;border:1px solid #d8dbe5;border-radius:8px;padding:20px 20px 20px 70px;position:relative}.ds-steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:36px;height:36px;background:#17141e;color:#fff;display:grid;place-items:center;font-weight:800;border-radius:4px}.ds-steps b{color:#17141e}"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "custom",
+      "refersTo": "faq",
+      "description": "Native details under an ink rule with a drawn plus that turns to minus.",
+      "html": "<div class=\"ds-faq\"><details><summary>What is the minimum order?</summary><p>One set: a run of sizes in one colour.</p></details></div>",
+      "css": ".ds-faq{border-top:2px solid #17141e;font:400 17px/1.6 Archivo,system-ui,sans-serif;color:#23202b}.ds-faq details{border-bottom:1px solid #d8dbe5}.ds-faq summary{cursor:pointer;list-style:none;position:relative;padding:18px 44px 18px 0;font-weight:700;color:#17141e;font-size:1.05rem}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary::before,.ds-faq summary::after{content:\"\";position:absolute;right:8px;top:50%;width:16px;height:2px;background:#17141e;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-faq summary::after{transform:rotate(90deg)}.ds-faq details[open] summary::after{transform:rotate(0)}.ds-faq summary:hover{color:#2f2b39}.ds-faq summary:focus-visible{outline:3px solid #e0901a;outline-offset:2px}.ds-faq p{margin:0 0 20px;max-width:68ch}"
+    },
+    {
+      "name": "Closing Band",
+      "kind": "custom",
+      "refersTo": "closing-band",
+      "description": "Near-black band with a pinked top edge that ends every page on WhatsApp; dyed in the range cloth on range pages.",
+      "html": "<section class=\"ds-close\"><h2>Ask for the catalogue</h2><p>Send your shop name and city on WhatsApp.</p><a class=\"ds-close-btn\" href=\"#\">WhatsApp us</a></section>",
+      "css": ".ds-close{background:#120f18;color:#ebe7f1;padding:64px 32px;font:400 17px/1.6 Archivo,system-ui,sans-serif;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}.ds-close h2{color:#fff;margin:0 0 .4em;font-weight:800;font-size:2.1rem;line-height:1.12;letter-spacing:-.02em}.ds-close p{margin:0 0 20px;max-width:56ch}.ds-close-btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 20px;border-radius:6px;background:#17793f;color:#fff;font-weight:700;text-decoration:none}.ds-close-btn:hover,.ds-close-btn:active{background:#12652f}.ds-close-btn:focus-visible{outline:3px solid #e0901a;outline-offset:2px}"
+    },
+    {
+      "name": "Emerald Range Head and Dyed Footer",
+      "kind": "custom",
+      "refersTo": "button-whatsapp-on-emerald",
+      "description": "A range page wears its cloth: emerald head with the inverted white WhatsApp button, then the footer dyed in deep emerald.",
+      "html": "<div class=\"ds-rp\"><section class=\"ds-rh\"><h1>Kurta pajama &amp; Jodhpuri</h1><p>Sets of sizes 34 to 48.</p><a class=\"ds-wa-inv\" href=\"#\">Get the catalogue on WhatsApp</a></section><footer class=\"ds-rf\"><p>Lugano, manufacturer and wholesaler.</p><small>&copy; 2026 Lugano</small></footer></div>",
+      "css": ".ds-rp{font:400 17px/1.6 Archivo,system-ui,sans-serif;max-width:560px}.ds-rh{background:repeating-linear-gradient(45deg,rgb(255 255 255/.06) 0 1.5px,transparent 1.5px 5px),repeating-linear-gradient(-45deg,rgb(0 0 0/.14) 0 1.5px,transparent 1.5px 6px),#0b5e45;color:#fff;padding:32px 24px 48px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}.ds-rh h1{margin:0 0 8px;font-weight:800;font-size:2.2rem;line-height:1.12;letter-spacing:-.03em}.ds-rh p{color:#cdeee2;margin:0 0 20px}.ds-wa-inv{display:inline-flex;align-items:center;min-height:52px;padding:12px 20px;border-radius:6px;border:1.5px solid #fff;background:#fff;color:#17793f;font-weight:700;text-decoration:none;transition:background .2s}.ds-wa-inv:hover,.ds-wa-inv:active{background:#e6f4ec}.ds-wa-inv:focus-visible{outline:3px solid #e0901a;outline-offset:2px}.ds-rf{background:#021f17;color:#a9cfc2;padding:28px 24px;font-size:15px;margin-top:12px}.ds-rf p{margin:0 0 12px}.ds-rf small{font-size:13px}"
+    },
+    {
+      "name": "Phone Dock",
+      "kind": "nav",
+      "refersTo": "phone-dock",
+      "description": "Fixed bottom bar under 900px: WhatsApp, call, app.",
+      "html": "<nav class=\"ds-dock\"><a class=\"ds-d-wa\" href=\"#\">WhatsApp</a><a href=\"#\">Call</a><a href=\"#\">App</a></nav>",
+      "css": ".ds-dock{display:grid;grid-template-columns:1.3fr 1fr 1fr;background:#fff;border-top:1px solid #d8dbe5;font-family:Archivo,system-ui,sans-serif}.ds-dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;font-weight:700;font-size:15px;text-decoration:none;color:#17141e}.ds-dock a+a{border-left:1px solid #d8dbe5}.ds-dock a:hover,.ds-dock a:active{background:#f4f5f8}.ds-dock a:focus-visible{outline:3px solid #e0901a;outline-offset:-3px}.ds-dock .ds-d-wa{background:#17793f;color:#fff}.ds-dock .ds-d-wa:hover,.ds-dock .ds-d-wa:active{background:#12652f}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Mill Shade Card",
+    "overview": "The site is the card a mill sends a shopkeeper: cool white card stock, near-black printing, and on it the actual cloth, cut into pinked chips with the size run printed under each. A menswear shop owner on a phone sees in one screen what Lugano makes (four ranges, four colours of cloth), that it sells in sets of sizes 34 to 48, and how to ask for the catalogue. Everything else is printed matter on the card: ruled spec lines, numbered steps, plain answers.\n\nThe colour lives in the cloth. Page chrome is a warm near-black ink on card stock, with deep near-black bands at the top and bottom; the four ranges are jewel tones (ruby, emerald, ink black, saffron) that appear as the ranges themselves, and the six occasion colours appear only as small swatches of cloth. On a range page the bands are dyed a deep shade of that range's own cloth, so the whole page wears the range. The cloth is finished like cloth: a woven twill, a sheen that catches the light, a zari border along the top, a running stitch inside the edge, and chips that sit on the card with a slight tilt and a soft shadow. The card itself carries a faint paper grain. WhatsApp green is reserved for getting in touch. Archivo does all the talking, heavy for headlines and with tabular figures wherever a size run is printed.\n\nThe world deliberately refuses the dark hero, gold serif headings and brown-and-gold \"luxury\" chrome that garment suppliers ship by default. Gold exists here only as zari, a thread woven into the cloth. It refuses icon-card grids: facts sit on ruled lines, label left, fact right.",
+    "keyCharacteristics": [
+      "Card-stock ground (paper with a faint ink-tinted grain) with white cards and near-black ink.",
+      "Range chips: solid jewel-tone cloth, twill weave and sheen, zari border across the top, running stitch inside the edge, pinked (zig-zag) bottom edge, size run under a hairline.",
+      "Cloth lifts off the paper (tilt and drop shadow); paper lies flat (1px rules and borders).",
+      "Near-black bookends: header plate at the top, closing band and footer at the bottom; dyed in the range's own cloth on range pages.",
+      "One green, for WhatsApp.",
+      "Ruled spec lines instead of icon cards.",
+      "Archivo only; tabular figures for sizes and counts."
+    ],
+    "rules": [
+      {
+        "name": "The Cloth Not Chrome Rule",
+        "body": "Ruby, emerald, ink black, saffron, zari gold and the six occasion colours appear only as cloth: a range chip, a range page head, a fan swatch, a nav/footer dot, a set tag or an occasion swatch. They never colour buttons, rules, headings or tags. Three sanctioned exceptions: saffron is the focus ring and the tick on the dark app band, and a range page's bands are dyed in its own cloth (The Dyed Band Rule).",
+        "section": "colors"
+      },
+      {
+        "name": "The Dyed Band Rule",
+        "body": "On a range page, and only there, the header plate, closing band and footer take a deep shade of that range's cloth through the body's `p-<tone>` class; every other page keeps the neutral near-black bands. A page never wears another range's colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Green Rule",
+        "body": "WhatsApp green fills only actions that open WhatsApp. If something green is not a WhatsApp action, it is a tick or an in-stock figure, never a fill. Where the ground is itself green cloth, the WhatsApp action inverts (white fill, green text) rather than losing its green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Sizes Rule",
+        "body": "Every size run, size tag and stock count uses `font-variant-numeric: tabular-nums` so columns of sizes line up like a printed card.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cloth Lifts, Paper Lies Flat Rule",
+        "body": "Drop shadows belong to cloth groups and to the stock card on the dark app band. Cards, tags, buttons and rules on paper never carry a shadow; they are separated by a 1px Line border.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pinking Shears Rule",
+        "body": "Anything that is cloth (a range, an occasion) gets the pinked edge and the weave; anything that is paper (cards, buttons, tags) gets a plain edge and a small radius. Never pink a card or round a chip.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do print every range as cloth: tone class, pinked edge, weave and sheen, zari border and running stitch on large chips, size run under a hairline.",
+      "Do lift cloth groups with the warm-tinted drop shadow (`rgb(22 12 20/.20)` and `/.12`) and keep hero tilts within about 1.2deg.",
+      "Do keep page chrome near-black on paper: Ink (#17141e) type and rules, Band (#120f18) plate and bands, Band Deep (#0b0910) footer.",
+      "Do give every range page its body class `p-<tone>` so its bands are dyed in its own cloth.",
+      "Do put facts on ruled spec lines (2px Ink top, 1px #d8dbe5 between rows).",
+      "Do set every size, count and stock figure in tabular figures.",
+      "Do make WhatsApp the first action on every screen, in WhatsApp Green (#17793f), 52px tall; invert it to white with green text on emerald cloth.",
+      "Do use only real product photographs, dropped in as `www/img/<key>.jpg`, under the chip's photo scrim.",
+      "Do keep the 3px saffron focus ring and respect `prefers-reduced-motion` (chip deal, lift and hero tilt switch off)."
+    ],
+    "donts": [
+      "Don't bring back the dark hero, gold serif headings or brown-and-gold \"luxury\" chrome; gold appears only as zari woven into cloth (#e6c574).",
+      "Don't reintroduce indigo or other blue chrome; the ink and bands are warm near-black.",
+      "Don't use the cloth or occasion colours for anything that is not cloth (buttons, headings, tags, section grounds), beyond the saffron focus ring, the saffron app-band tick and a range page's own dyed bands.",
+      "Don't dye a page's bands in a range colour that is not that page's range.",
+      "Don't use WhatsApp green as a decorative fill or for non-WhatsApp actions.",
+      "Don't build icon-card grids; use spec lines or numbered steps.",
+      "Don't add a second typeface; Archivo carries display and body.",
+      "Don't add drop shadows to cards, tags or buttons on paper; shadows belong to cloth groups and the stock card on the dark app band.",
+      "Don't round a chip or pink a card.",
+      "Don't add eyebrow or kicker labels above headings; the only line above an h1 is the breadcrumb.",
+      "Don't invent photos, testimonials or figures beyond PRODUCT.md."
+    ]
+  }
+}
