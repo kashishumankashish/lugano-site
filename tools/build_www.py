@@ -33,9 +33,9 @@ def wa(text):
 WA_CAT = wa("Hello Lugano, I have a shop and would like your catalogue and price list.\nShop name:\nCity:\nLooking for:")
 
 NAV = [
+    ('blazer-suit-tuxedo-manufacturer', 'Blazers & Suits'),
     ('sherwani-indo-western-manufacturer', 'Sherwani & Indo-western'),
     ('kurta-pajama-jodhpuri-manufacturer', 'Kurta & Jodhpuri'),
-    ('blazer-suit-tuxedo-manufacturer', 'Blazers & Suits'),
     ('kids-suits-manufacturer', 'Kids'),
     ('ordering-app', 'Ordering app'),
     ('wholesale', 'Wholesale'),
@@ -70,8 +70,9 @@ BUSINESS_LD = {
     'address': ADDRESS_LD,
     'hasMap': MAP,
     'areaServed': {'@type': 'Country', 'name': 'India'},
-    'knowsAbout': ['Sherwani', 'Indo-western', 'Kurta pajama', 'Jodhpuri suit', 'Bandhgala',
-                   'Nehru jacket', 'Blazer', 'Three piece suit', 'Tuxedo', 'Kids suits'],
+    'knowsAbout': ['Blazer', 'Two piece suit', 'Three piece suit', 'Tuxedo', 'Indo-western shrug set',
+                   'Sherwani', 'Kurta pajama', 'Modi jacket', 'Nehru jacket', 'Jodhpuri suit', 'Bandhgala',
+                   'Boys five piece suit', 'Kids blazer'],
     'contactPoint': [{
         '@type': 'ContactPoint', 'contactType': 'sales', 'telephone': BIZ['phone'],
         'email': BIZ['email'], 'areaServed': 'IN', 'availableLanguage': ['en', 'hi'],
@@ -79,12 +80,30 @@ BUSINESS_LD = {
     'makesOffer': [
         {'@type': 'Offer', 'businessFunction': 'http://purl.org/goodrelations/v1#Sell',
          'itemOffered': {'@type': 'ProductGroup', 'name': n}}
-        for n in ["Men's sherwani and Indo-western (wholesale)",
-                  "Men's kurta pajama, Jodhpuri and bandhgala (wholesale)",
-                  "Men's blazers, suits and tuxedos (wholesale)",
-                  "Kids' suits and party wear (wholesale)"]
+        for n in ["Men's blazers, two-piece and three-piece suits and tuxedos (wholesale)",
+                  "Men's Indo-western shrug sets and sherwanis (wholesale)",
+                  "Men's kurta pajama, modi jackets, Jodhpuri and bandhgala (wholesale)",
+                  "Boys' five-piece suits and kids' blazers (wholesale)"]
     ],
 }
+
+# Tells Google which name to show for the site, so it reads "Lugano Ethnic Wear" and not the Swiss city.
+WEBSITE_LD = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': SITE + '/#website',
+    'name': 'Lugano Ethnic Wear',
+    'alternateName': ['Lugano', 'Lugano Delhi', 'lugano.in'],
+    'url': SITE + '/',
+    'inLanguage': 'en-IN',
+    'publisher': {'@id': SITE + '/#business'},
+}
+
+# Vercel Web Analytics: page views, plus WhatsApp, call and app clicks as enquiry events.
+# Shows data once Web Analytics is turned on for the lugano-website project in Vercel.
+ANALYTICS = '''<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),n=h.indexOf('wa.me')>-1?'WhatsApp click':h.indexOf('tel:')==0?'Call click':h.indexOf('app.lugano.in')>-1?'App click':h.indexOf('mailto:')==0?'Email click':'';if(n)window.va('event',{name:n,data:{page:location.pathname}})});</script>
+<script defer src="/_vercel/insights/script.js"></script>'''
 
 
 def esc(s):
@@ -114,18 +133,18 @@ VERSION = TODAY.replace("-", "")
 # ---------------- Ranges, photos and shared pieces ----------------
 # Each range is one "chip" on the shade card: its colour, its size run, its page.
 RANGES = [
-    {'slug': 'sherwani-indo-western-manufacturer', 'key': 'sherwani', 'tone': 'maroon',
-     'name': 'Sherwani &amp; Indo-western', 'short': 'Sherwani &amp; Indo-western',
-     'blurb': 'Wedding sherwanis, Indo-western and shrug sets, Nehru jackets (koti), safa, stole and mala.'},
-    {'slug': 'kurta-pajama-jodhpuri-manufacturer', 'key': 'kurta', 'tone': 'green',
-     'name': 'Kurta pajama, Jodhpuri &amp; bandhgala', 'short': 'Kurta &amp; Jodhpuri',
-     'blurb': 'Embroidered and schiffli kurta pajamas, kurta-koti sets, Jodhpuri and bandhgala suits.'},
     {'slug': 'blazer-suit-tuxedo-manufacturer', 'key': 'blazer', 'tone': 'black',
      'name': 'Blazers, suits &amp; tuxedos', 'short': 'Blazers &amp; suits',
      'blurb': 'Formal and casual blazers, two-piece and three-piece suits, tuxedos for receptions and parties.'},
+    {'slug': 'sherwani-indo-western-manufacturer', 'key': 'sherwani', 'tone': 'maroon',
+     'name': 'Sherwani &amp; Indo-western', 'short': 'Sherwani &amp; Indo-western',
+     'blurb': 'Three-piece Indo-western shrug sets, wedding sherwanis, Nehru and modi jackets (koti), safa, stole and mala.'},
+    {'slug': 'kurta-pajama-jodhpuri-manufacturer', 'key': 'kurta', 'tone': 'green',
+     'name': 'Kurta pajama, Jodhpuri &amp; bandhgala', 'short': 'Kurta &amp; Jodhpuri',
+     'blurb': 'Embroidered and schiffli kurta pajamas, kurta-koti sets, modi jackets, Jodhpuri and bandhgala suits.'},
     {'slug': 'kids-suits-manufacturer', 'key': 'kids', 'tone': 'mustard',
      'name': "Kids' suits", 'short': "Kids' suits",
-     'blurb': "Five-piece party suits and blazers for boys, in kids' size runs, to match the men's range."},
+     'blurb': "Boys' 5-piece party suits and kids' blazers, in kids' size runs, to match the men's range."},
 ]
 RANGE_BY_SLUG = {r['slug']: r for r in RANGES}
 MEN_SIZES = [34, 36, 38, 40, 42, 44, 46, 48]
@@ -197,10 +216,10 @@ def cta_band(title="Get the full catalogue", text="Send us your shop name and ci
 </div></section>'''
 
 
-NAV_LABELS = [
+NAV_LABELS = [  # ordered by what retailers buy most (Lugano Orders sales mix, Dec 2026)
+    ('blazer-suit-tuxedo-manufacturer', 'Blazers &amp; suits'),
     ('sherwani-indo-western-manufacturer', 'Sherwani'),
     ('kurta-pajama-jodhpuri-manufacturer', 'Kurta &amp; Jodhpuri'),
-    ('blazer-suit-tuxedo-manufacturer', 'Blazers &amp; suits'),
     ('kids-suits-manufacturer', 'Kids'),
     ('ordering-app', 'Ordering app'),
     ('wholesale', 'Wholesale'),
@@ -216,7 +235,7 @@ def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None):
         + (f'<i class="dot t-{RANGE_BY_SLUG[s]["tone"]}" aria-hidden="true"></i>' if s in RANGE_BY_SLUG else '')
         + f'{n}</a>' for s, n in NAV_LABELS)
     body_cls = f' class="p-{RANGE_BY_SLUG[slug]["tone"]}"' if slug in RANGE_BY_SLUG else ''
-    lds = [ld(BUSINESS_LD)] if not slug else []
+    lds = [ld(BUSINESS_LD), ld(WEBSITE_LD)] if not slug else []
     if crumb:
         lds.append(ld(breadcrumbs(slug, crumb)))
     lds += [ld(x) for x in extra_ld]
@@ -247,6 +266,7 @@ def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None):
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={VERSION}">
 {chr(10).join(lds)}
+{ANALYTICS}
 </head>
 <body{body_cls}>
 <a class="skip" href="#main">Skip to content</a>
@@ -401,7 +421,7 @@ PAGES['sherwani-indo-western-manufacturer'] = category(
     "Lugano makes wedding sherwanis and Indo-western sets in Delhi and supplies them wholesale to menswear and wedding shops across India, in sets of sizes 34 to 48.",
     [('Wedding sherwanis', 'Embroidered sherwanis for the groom and the baraat, with matching bottoms.'),
      ('Indo-western & shrug sets', 'Three-piece Indo-western and shrug sets for sangeet, engagement and reception.'),
-     ('Nehru jackets (koti)', 'Classic and embroidered kotis to sell on their own or with kurtas.'),
+     ('Nehru &amp; modi jackets (koti)', 'Classic and embroidered kotis, also sold as modi jackets, to sell on their own or with kurtas.'),
      ('Safa, stole & mala', 'Groom accessories to complete the look and lift the bill value.')],
     COMMON_WHY,
     'Weddings and baraat, sangeet, engagement, reception, Eid and Diwali.',
@@ -420,7 +440,7 @@ PAGES['kurta-pajama-jodhpuri-manufacturer'] = category(
     [('Kurta pajama', 'Schiffli-embroidered and neck-design kurta sets for festivals and functions.'),
      ('Kurta-koti sets', 'Kurta pajama with a matching Nehru jacket, ready to sell as one set.'),
      ('Jodhpuri & bandhgala suits', 'Two-piece bandhgala and Jodhpuri suits for weddings and receptions.'),
-     ('Nehru jackets', 'Classic kotis that pair with any kurta on your rack.')],
+     ('Nehru &amp; modi jackets', 'Classic kotis (modi jackets) that pair with any kurta on your rack.')],
     COMMON_WHY,
     'Eid, Diwali and the festive season, haldi and mehendi, puja and family functions, wedding guests and receptions.',
     [('Do you make Jodhpuri and bandhgala suits?', 'Yes. Two-piece bandhgala and Jodhpuri suits are a regular part of our range, made in sizes 34 to 48.'),
@@ -448,12 +468,12 @@ PAGES['blazer-suit-tuxedo-manufacturer'] = category(
 
 PAGES['kids-suits-manufacturer'] = category(
     'kids-suits-manufacturer',
-    "Kids' Suits & Boys' Party Wear Manufacturer | Lugano",
-    "Wholesale boys' five-piece party suits and kids' blazers from Lugano, Gandhi Nagar, Delhi, in kids' size runs for retailers across India. Catalogue on WhatsApp.",
+    "Boys' 5-Piece Suit & Kids' Blazer Manufacturer, Delhi | Lugano",
+    "Wholesale boys' 5-piece party suits and kids' blazers from Lugano, Gandhi Nagar, Delhi, in kids' size runs for retailers across India. Catalogue on WhatsApp.",
     "Kids' suits",
     "Kids' suits &amp; boys' party wear manufacturer",
     "Lugano makes boys' party suits and blazers in Delhi, so your shop can sell the whole family's occasion wear from one supplier.",
-    [("Five-piece party suits", 'Complete boys\' suits for weddings, birthdays and functions.'),
+    [("Boys' 5-piece party suits", 'Complete five-piece boys\' suits for weddings, birthdays and functions.'),
      ("Kids' blazers", 'Smart blazers for boys, to match the men\'s formal range.'),
      ('Kids\' size runs', 'Sold in sets of kids\' sizes per colour, priced by size.'),
      ('Matching the men\'s range', 'Dress father and son from the same supplier for weddings and functions.')],
