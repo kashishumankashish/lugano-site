@@ -11,7 +11,7 @@ SITE = 'https://lugano.in'
 TODAY = datetime.date.today().isoformat()
 
 BIZ = {
-    'name': 'Lugano',
+    'name': 'Lugano Ethnic Wear',  # same name as the verified Google Maps listing
     'legal': 'Lugano Ethnic Wear Pvt. Ltd.',
     'street': 'IX/225-26-27, Main Road, Gandhi Nagar',  # as on the verified Google Business Profile
     'hours': 'Tue to Sun, 10 AM to 9 PM (closed Monday)',
@@ -59,7 +59,7 @@ BUSINESS_LD = {
     '@id': SITE + '/#business',
     'name': BIZ['name'],
     'legalName': BIZ['legal'],
-    'alternateName': ['Lugano Ethnic Wear', 'Lugano Fashion'],
+    'alternateName': ['Lugano', 'Lugano Fashion'],
     'url': SITE + '/',
     'logo': SITE + '/logo.png',
     'image': SITE + '/og.jpg',
@@ -290,7 +290,7 @@ def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None):
 <div class="foot-brand"><img src="/wordmark.png" alt="Lugano" width="122" height="22" class="foot-logo">
 <p>Manufacturer and wholesaler of men's ethnic, formal and occasion wear, supplying retail shops across India since 2019.</p></div>
 <div><h3>Visit or write to us</h3>
-<address><b>{BIZ['legal']}</b><br>{BIZ['street']},<br>{BIZ['city']} {BIZ['pin']}, India<br>{BIZ['hours']}<br>
+<address><b>{BIZ['name']}</b><br>{BIZ['street']},<br>{BIZ['city']} {BIZ['pin']}, India<br>{BIZ['hours']}<br>
 <a href="tel:{BIZ['phone']}">{BIZ['phone_display']}</a> (call / WhatsApp)<br>
 <a href="mailto:{BIZ['email']}">{BIZ['email']}</a><br><a href="{MAP}" rel="noopener">Open in Google Maps</a></address></div>
 <div><h3>Wholesale ranges</h3><ul>
