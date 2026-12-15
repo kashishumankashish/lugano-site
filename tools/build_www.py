@@ -13,7 +13,8 @@ TODAY = datetime.date.today().isoformat()
 BIZ = {
     'name': 'Lugano',
     'legal': 'Lugano Ethnic Wear Pvt. Ltd.',
-    'street': 'IX/225, Main Road, Gandhi Nagar',
+    'street': 'IX/225-26-27, Main Road, Gandhi Nagar',  # as on the verified Google Business Profile
+    'hours': 'Tue to Sun, 10 AM to 9 PM (closed Monday)',
     'city': 'Delhi',
     'pin': '110031',
     'region': 'Delhi',
@@ -22,8 +23,9 @@ BIZ = {
     'email': 'care@lugano.in',
     'app': 'https://app.lugano.in/app/',
 }
-MAP = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(
-    'Lugano, IX/225 Main Road, Gandhi Nagar, Delhi 110031')
+# Opens Lugano's own verified Google Maps listing (Lugano Ethnic Wear, Gandhi Nagar).
+MAP = ('https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote('Lugano Ethnic Wear, Gandhi Nagar, Delhi')
+       + '&query_place_id=ChIJbzS7Jwr9DDkRl_JUBW-ZMdw')
 
 
 def wa(text):
@@ -69,6 +71,12 @@ BUSINESS_LD = {
     'email': BIZ['email'],
     'address': ADDRESS_LD,
     'hasMap': MAP,
+    'geo': {'@type': 'GeoCoordinates', 'latitude': 28.66226, 'longitude': 77.26175},
+    'openingHoursSpecification': [{
+        '@type': 'OpeningHoursSpecification',
+        'dayOfWeek': ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        'opens': '10:00', 'closes': '21:00',
+    }],
     'areaServed': {'@type': 'Country', 'name': 'India'},
     'knowsAbout': ['Blazer', 'Two piece suit', 'Three piece suit', 'Tuxedo', 'Indo-western shrug set',
                    'Sherwani', 'Kurta pajama', 'Modi jacket', 'Nehru jacket', 'Jodhpuri suit', 'Bandhgala',
@@ -282,7 +290,7 @@ def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None):
 <div class="foot-brand"><img src="/wordmark.png" alt="Lugano" width="122" height="22" class="foot-logo">
 <p>Manufacturer and wholesaler of men's ethnic, formal and occasion wear, supplying retail shops across India since 2019.</p></div>
 <div><h3>Visit or write to us</h3>
-<address><b>{BIZ['legal']}</b><br>{BIZ['street']},<br>{BIZ['city']} {BIZ['pin']}, India<br>
+<address><b>{BIZ['legal']}</b><br>{BIZ['street']},<br>{BIZ['city']} {BIZ['pin']}, India<br>{BIZ['hours']}<br>
 <a href="tel:{BIZ['phone']}">{BIZ['phone_display']}</a> (call / WhatsApp)<br>
 <a href="mailto:{BIZ['email']}">{BIZ['email']}</a><br><a href="{MAP}" rel="noopener">Open in Google Maps</a></address></div>
 <div><h3>Wholesale ranges</h3><ul>
@@ -538,7 +546,7 @@ WH_FAQ = [
     ("How are orders placed?", "In sets: one colour in a run of sizes. Single extra sizes are available on some designs. You can order on the Lugano app, through our salesman, or on WhatsApp."),
     ("Which sizes do you make?", "Men's sizes 34 to 48; kids' suits in kids' size runs."),
     ("Do you deliver outside Delhi?", "Yes. We supply retailers in 22 states and more than 500 cities and towns."),
-    ("Can I visit you?", "Yes. We are at IX/225, Main Road, Gandhi Nagar, Delhi 110031. Call ahead on +91 97161 45738."),
+    ("Can I visit you?", "Yes. We are at IX/225-26-27, Main Road, Gandhi Nagar, Delhi 110031, open Tuesday to Sunday from 10 AM to 9 PM and closed on Monday. Call ahead on +91 97161 45738."),
 ]
 PAGES['wholesale'] = page(
     'wholesale', "Wholesale Men's Ethnic Wear Supplier, Delhi | Lugano",
@@ -566,7 +574,7 @@ PAGES['wholesale'] = page(
 # ---------------- Contact ----------------
 PAGES['contact'] = page(
     'contact', 'Contact Lugano – Gandhi Nagar, Delhi | Wholesale Enquiries',
-    "Contact Lugano, men's ethnic and formal wear manufacturer: IX/225, Main Road, Gandhi Nagar, Delhi 110031. Call or WhatsApp +91 97161 45738, email care@lugano.in.",
+    "Contact Lugano, men's ethnic and formal wear manufacturer: IX/225-26-27, Main Road, Gandhi Nagar, Delhi 110031, open Tue to Sun 10 AM to 9 PM. Call or WhatsApp +91 97161 45738, email care@lugano.in.",
     f'''<section class="page-head"><div class="wrap">
 <p class="crumb"><a href="/">Lugano</a> / Contact</p><h1>Contact Lugano, Gandhi Nagar, Delhi</h1>
 <p class="lead">For the catalogue, prices, app access or a visit, the quickest way is WhatsApp.</p>
