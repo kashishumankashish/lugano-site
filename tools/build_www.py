@@ -178,6 +178,10 @@ LOOKS = {
         ('sherwani-indo-western', 'Indo-western sherwani with belt',
          'Model in an off-white Indo-western sherwani with thread and mirror work, small red accents and a matching belt'),
     ],
+    'kids': [
+        ('kids-jodhpuri', "Boys' embroidered Jodhpuri suit",
+         'Boy in a black Jodhpuri jacket with tone-on-tone embroidery, a gold brooch chain on the pocket and fancy buttons, over a black kurta'),
+    ],
     'kurta': [
         ('kurta-jodhpuri', 'Jodhpuri bandhgala with embroidered crest',
          'Model in a cream Jodhpuri bandhgala with a gold embroidered crest on the chest and an embroidered collar'),
