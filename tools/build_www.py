@@ -12,7 +12,7 @@ TODAY = datetime.date.today().isoformat()
 
 BIZ = {
     'name': 'Lugano Ethnic Wear',  # same name as the verified Google Maps listing
-    'legal': 'Lugano Ethnic Wear Pvt. Ltd.',
+    'legal': 'Lugano Fashion',  # legal name, per Kashish 15 Dec 2026
     'street': 'IX/225-26-27, Main Road, Gandhi Nagar',  # as on the verified Google Business Profile
     'hours': 'Tue to Sun, 10 AM to 9 PM (closed Monday)',
     'city': 'Delhi',
@@ -59,7 +59,7 @@ BUSINESS_LD = {
     '@id': SITE + '/#business',
     'name': BIZ['name'],
     'legalName': BIZ['legal'],
-    'alternateName': ['Lugano', 'Lugano Fashion'],
+    'alternateName': ['Lugano'],
     'url': SITE + '/',
     'logo': SITE + '/logo.png',
     'image': SITE + '/og.jpg',
@@ -351,6 +351,8 @@ HOME_FAQ = [
      'Yes. Since 2019 we have supplied over 1,500 retail partners in 22 states and more than 500 cities and towns, and we dispatch orders across India.'),
     ('How can I see your designs and stock?',
      'Message us on WhatsApp at +91 97161 45738 for the catalogue. Approved retailers also get the Lugano ordering app, which shows every design with photos and live stock in sets and sizes.'),
+    ('Is there a minimum order?',
+     'No. There is no minimum order.'),
     ('Which sizes do you make?',
      "Men's garments are made in sizes 34 to 48, sold as sets of sizes per colour. Kids' suits come in kids' size runs."),
     ('Is the stock in the app real?',
@@ -543,6 +545,7 @@ PAGES['ordering-app'] = page(
 WH_FAQ = [
     ("Is Lugano a manufacturer?", "Yes. Lugano designs and produces men's and kids' ethnic, formal and occasion wear and sells it wholesale from Gandhi Nagar, Delhi."),
     ("How do I get your catalogue and prices?", "WhatsApp +91 97161 45738 or email care@lugano.in with your shop name and city. We send the catalogue with photos and prices."),
+    ("Is there a minimum order?", "No. There is no minimum order."),
     ("How are orders placed?", "In sets: one colour in a run of sizes. Single extra sizes are available on some designs. You can order on the Lugano app, through our salesman, or on WhatsApp."),
     ("Which sizes do you make?", "Men's sizes 34 to 48; kids' suits in kids' size runs."),
     ("Do you deliver outside Delhi?", "Yes. We supply retailers in 22 states and more than 500 cities and towns."),
@@ -564,6 +567,7 @@ PAGES['wholesale'] = page(
 <li><b>Wholesalers and distributors</b> supplying shops in their region.</li></ul></div>
 <div><h2>What you get</h2><ul class="ticks">
 <li>Catalogue with photos and prices on WhatsApp or as a PDF.</li>
+<li>No minimum order.</li>
 <li>1,200+ designs in stock across four ranges.</li>
 <li>Access to the <a href="/ordering-app">Lugano ordering app</a> with live stock.</li>
 <li>Order tracking until dispatch, anywhere in India.</li></ul></div></section>

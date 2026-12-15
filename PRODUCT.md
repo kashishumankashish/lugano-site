@@ -29,7 +29,7 @@ Retailers find Lugano through search or word of mouth, ask for the catalogue and
 - The app wrapper must keep working in Google's frame and fall back to opening the app's link directly.
 
 ## Brand Commitments
-- Name: Lugano Ethnic Wear, as on the Google Maps listing (legal name Lugano Ethnic Wear Pvt. Ltd.; short form Lugano).
+- Name: Lugano Ethnic Wear, as on the Google Maps listing (legal name Lugano Fashion; short form Lugano). No minimum order. Prices are not shown on the site; buyers get them on WhatsApp.
 - The Lugano wordmark (`wordmark.png`) and logo (`logo.png`) stay as they are.
 
 ## Evidence on Hand
