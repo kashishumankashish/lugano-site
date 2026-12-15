@@ -309,3 +309,9 @@ a.chip:hover{transform:translateY(-6px);rotate:0deg}
 .chip.has-photo.chip::before{background:linear-gradient(to top,rgb(0 0 0/.72),rgb(0 0 0/.25) 45%,transparent 70%);opacity:1}
 .t-mustard.has-photo .chip-name{text-shadow:0 1px 8px rgb(0 0 0/.4)}
 .t-mustard.has-photo .sizes{color:#fff}
+
+/* ---- Links to style pages ---- */
+.sub-links{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.sub-links a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;border:1.5px solid var(--line2);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:16px;background:#fff}
+.sub-links a:hover{border-color:var(--ink)}
+.sub-links .i{width:18px;height:18px}

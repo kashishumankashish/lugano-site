@@ -122,13 +122,13 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '</script>'
 
 
-def breadcrumbs(slug, name):
+def breadcrumbs(slug, name, parent=None):
+    trail = [('', 'Lugano')] + ([parent] if parent else []) + [(slug, name)]
     return {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Lugano', 'item': SITE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': name, 'item': SITE + '/' + slug},
-        ]}
+            {'@type': 'ListItem', 'position': i, 'name': n, 'item': SITE + '/' + s}
+            for i, (s, n) in enumerate(trail, 1)]}
 
 
 def faq_ld(faqs):
@@ -278,17 +278,18 @@ NAV_LABELS = [  # ordered by what retailers buy most (Lugano Orders sales mix, D
 ]
 
 
-def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None):
+def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None, parent=None, tone=None):
     url = SITE + '/' + slug if slug else SITE + '/'
     cur = active or slug
     nav = ''.join(
         f'<a href="/{s}"{" aria-current=\"page\"" if s == cur else ""}>'
         + (f'<i class="dot t-{RANGE_BY_SLUG[s]["tone"]}" aria-hidden="true"></i>' if s in RANGE_BY_SLUG else '')
         + f'{n}</a>' for s, n in NAV_LABELS)
-    body_cls = f' class="p-{RANGE_BY_SLUG[slug]["tone"]}"' if slug in RANGE_BY_SLUG else ''
+    tone = tone or (RANGE_BY_SLUG[slug]["tone"] if slug in RANGE_BY_SLUG else None)
+    body_cls = f' class="p-{tone}"' if tone else ''
     lds = [ld(BUSINESS_LD), ld(WEBSITE_LD)] if not slug else []
     if crumb:
-        lds.append(ld(breadcrumbs(slug, crumb)))
+        lds.append(ld(breadcrumbs(slug, crumb, parent)))
     lds += [ld(x) for x in extra_ld]
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
@@ -371,7 +372,7 @@ def category(slug, title, desc, crumb, h1, intro, ranges, why, occasions, faqs, 
 <div class="fan" aria-hidden="true"><span class="chip t-{r["tone"]}"></span><span class="chip t-{r["tone"]}"></span><span class="chip t-{r["tone"]}{" has-photo" if photo(r["key"], "") else ""}">{photo(r["key"], "")}<span class="chip-name">{r["name"]}</span></span></div>
 </div></section>
 {looks_html(r["key"])}
-<section class="wrap sec"><h2>What we make in this range</h2>{made}</section>
+<section class="wrap sec"><h2>What we make in this range</h2>{made}{sub_links(slug)}</section>
 <section class="wrap sec"><h2>What a shop needs to know</h2>{spec(rows)}</section>
 {faq_html(faqs)}
 <section class="wrap sec"><h2>Also from Lugano</h2>{chips(active=slug)}</section>
@@ -384,6 +385,107 @@ COMMON_WHY = [
     ('Fresh designs.', 'New designs are added through the season and marked New in the app, with our top sellers marked Top Selling.'),
     ('Dispatch across India.', 'We supply retailers in 22 states and track every order from booking to dispatch.'),
 ]
+
+# ---------------- Sub-range pages ----------------
+# One page per style that shops search for by name. Each belongs to one or more range pages
+# (the first is its breadcrumb parent). Facts only: the styles match categories in the Lugano app.
+SUBRANGES = [
+    {'slug': 'tuxedo-manufacturer', 'parents': ['blazer-suit-tuxedo-manufacturer'], 'name': 'Tuxedos',
+     'title': 'Tuxedo Manufacturer in Delhi for Retailers | Lugano',
+     'desc': 'Wholesale three-piece tuxedos from Lugano, Gandhi Nagar, Delhi, for menswear shops across India. Sizes 34–48 in sets per colour. Catalogue on WhatsApp.',
+     'h1': 'Three-piece tuxedo manufacturer for retailers',
+     'intro': 'Lugano makes three-piece tuxedos in Delhi, with a jacket, trousers and a matching waistcoat, and sells them wholesale to menswear shops across India.',
+     'looks': ['blazer-tuxedo'],
+     'rows': [('The three pieces', 'Jacket, trousers and a matching waistcoat.'),
+              ('Next to it on the rack', 'Formal and casual blazers and two- and three-piece suits come from the same range, so one order covers your formal wall.')],
+     'occasions': 'Receptions and engagements, cocktail and party nights, evening events and college farewells.',
+     'faqs': [('Do you make tuxedos yourselves?', 'Yes. Lugano designs and produces its tuxedos and sells them wholesale from Gandhi Nagar, Delhi.'),
+              ('How are tuxedos sold?', 'In sets: one colour in a run of sizes from 34 to 48. Single extra sizes are available where stock allows.'),
+              ('Can I order tuxedos with blazers and suits in one order?', 'Yes. One order can mix tuxedos with blazers, suits, sherwanis and kids\' suits.')]},
+    {'slug': 'jodhpuri-bandhgala-suit-manufacturer', 'parents': ['kurta-pajama-jodhpuri-manufacturer', 'kids-suits-manufacturer'],
+     'name': 'Jodhpuri &amp; bandhgala suits',
+     'title': 'Jodhpuri & Bandhgala Suit Manufacturer, Delhi | Lugano',
+     'desc': "Wholesale two-piece Jodhpuri and bandhgala suits from Lugano, Gandhi Nagar, Delhi, in sets of sizes 34–48, plus boys' Jodhpuri suits. Catalogue on WhatsApp.",
+     'h1': 'Jodhpuri &amp; bandhgala suit manufacturer',
+     'intro': 'Lugano makes two-piece Jodhpuri and bandhgala suits in Delhi, a closed band-collar jacket with matching trousers, and supplies them wholesale to shops across India.',
+     'looks': ['kurta-jodhpuri', 'kids-jodhpuri'],
+     'rows': [('The two pieces', 'A band-collar jacket with matching trousers.'),
+              ('For boys', "Boys' Jodhpuri suits are part of our kids' range, in kids' size runs, so a shop can dress father and son."),],
+     'occasions': 'Weddings and receptions, wedding guests, engagements, Eid, Diwali and family functions.',
+     'faqs': [('Is a bandhgala the same as a Jodhpuri suit?', 'Both names are used for a suit with a closed, band-collar jacket. We list them together as one range.'),
+              ('Which sizes do you make?', "Men's Jodhpuri suits come in sizes 34 to 48, sold as sets per colour. Boys' Jodhpuri suits come in kids' size runs."),
+              ('Do you supply outside Delhi?', 'Yes. We supply retailers in 22 states and dispatch across India.')]},
+    {'slug': 'nehru-jacket-koti-manufacturer', 'parents': ['kurta-pajama-jodhpuri-manufacturer', 'sherwani-indo-western-manufacturer'],
+     'name': 'Nehru &amp; modi jackets (koti)',
+     'title': 'Nehru Jacket & Modi Koti Manufacturer, Delhi | Lugano',
+     'desc': 'Wholesale Nehru jackets and modi jackets (koti), classic and casual, from Lugano, Gandhi Nagar, Delhi. Sell them alone or with kurtas. Catalogue on WhatsApp.',
+     'h1': 'Nehru jacket &amp; koti manufacturer',
+     'intro': 'Lugano makes classic and casual kotis, sold as Nehru or modi jackets, in Delhi and supplies them wholesale to shops across India. They sell on their own or over a kurta.',
+     'looks': ['kurta-nehru-jacket'],
+     'rows': [('Styles', 'Classic and casual kotis, including embroidered designs.'),
+              ('With kurtas', 'Our kurta-koti sets come with a matching koti, and kotis are also sold on their own to pair with any kurta on your rack.')],
+     'occasions': 'Eid, Diwali and the festive season, haldi and mehendi, puja and family functions, wedding guests.',
+     'faqs': [('Are Nehru jackets and modi jackets the same?', 'Both names are used for a sleeveless, band-collar jacket, also called a koti. We list them together as one range.'),
+              ('Can I buy kotis without the kurta?', 'Yes. Kotis are sold on their own, and also as part of our kurta-koti sets.'),
+              ('How are kotis sold?', 'In sets: one colour in a run of sizes from 34 to 48. Single extra sizes are available where stock allows.')]},
+    {'slug': 'indo-western-shrug-set-manufacturer', 'parents': ['sherwani-indo-western-manufacturer'], 'name': 'Indo-western &amp; shrug sets',
+     'title': 'Indo-Western & Shrug Set Manufacturer, Delhi | Lugano',
+     'desc': 'Wholesale three-piece Indo-western and shrug sets from Lugano, Gandhi Nagar, Delhi, for sangeet, engagement and reception. Sizes 34–48 in sets.',
+     'h1': 'Indo-western &amp; shrug set manufacturer',
+     'intro': 'Lugano makes three-piece Indo-western and shrug sets in Delhi for sangeet, engagement and reception, and sells them wholesale to wedding and menswear shops across India.',
+     'looks': ['sherwani-indo-western'],
+     'rows': [('Styles', 'Three-piece shrug sets and Indo-western sherwanis, with thread and mirror work in some designs.'),
+              ('Next to it on the rack', 'Wedding sherwanis, kotis, safa, stole and mala come from the same range, so one order covers the groom and the family.')],
+     'occasions': 'Sangeet, engagement and reception, wedding guests and the groom\'s family.',
+     'faqs': [('Do you make Indo-western sets yourselves?', 'Yes. Lugano designs and produces its Indo-western and shrug sets and sells them wholesale from Gandhi Nagar, Delhi.'),
+              ('How are they sold?', 'In sets: one colour in a run of sizes from 34 to 48. Single extra sizes are available where stock allows.'),
+              ('Can I see the designs before ordering?', 'Yes. WhatsApp +91 97161 45738 for the catalogue, or see every design with live stock on the Lugano ordering app once your shop is approved.')]},
+]
+SUB_BY_SLUG = {x['slug']: x for x in SUBRANGES}
+LOOK_BY_FILE = {f: (f, c, a) for items in LOOKS.values() for f, c, a in items}
+
+
+def sub_links(parent):
+    subs = [x for x in SUBRANGES if parent in x['parents']]
+    if not subs:
+        return ''
+    return '<ul class="sub-links">' + ''.join(
+        f'<li><a href="/{x["slug"]}">{x["name"]}{ICON["arrow"]}</a></li>' for x in subs) + '</ul>'
+
+
+def subrange(x):
+    r = RANGE_BY_SLUG[x['parents'][0]]
+    parent_name = r['name'].replace('&amp;', '&')
+    crumb = x['name'].replace('&amp;', '&')
+    f0, _, a0 = LOOK_BY_FILE[x['looks'][0]]
+    img0 = f'<img src="/img/{f0}.jpg" alt="" {IMG_SIZE} loading="lazy" decoding="async">'
+    figs = ''.join(
+        f'<figure class="look"><img src="/img/{f}.jpg" alt="{esc(a)}" {IMG_SIZE} loading="lazy" decoding="async">'
+        f'<figcaption>{esc(c)}</figcaption></figure>' for f, c, a in (LOOK_BY_FILE[k] for k in x['looks']))
+    rows = [('Who makes it', 'Lugano, in Gandhi Nagar, Delhi. You buy from the manufacturer, not through traders.'),
+            ('Sizes &amp; sets', 'Sizes 34 to 48, sold as sets: each colour comes in a run of sizes. Single extra sizes are available where stock allows.')]
+    rows += [(esc(a), esc(b)) for a, b in x['rows']]
+    rows += [(esc(a.rstrip('.')), esc(b)) for a, b in COMMON_WHY if not a.startswith('Sold in sets')]
+    rows += [('Occasions', esc(x['occasions']))]
+    others = [y for y in SUBRANGES if y is not x and set(y['parents']) & set(x['parents'])]
+    more = ''.join(f'<li><a href="/{p}">All {RANGE_BY_SLUG[p]["name"]}{ICON["arrow"]}</a></li>' for p in x['parents'])
+    more += ''.join(f'<li><a href="/{y["slug"]}">{y["name"]}{ICON["arrow"]}</a></li>' for y in others)
+    body = f'''<section class="range-head t-{r["tone"]}"><div class="wrap range-in">
+<p class="crumb"><a href="/">Lugano</a> / <a href="/{r["slug"]}">{r["name"]}</a> / {x["name"]}</p>
+<h1>{x["h1"]}</h1><p class="lead">{x["intro"]}</p>
+{actions(secondary=(BIZ['app'], 'See live stock on the app', '', 'app'))}
+{sizes_html(r)}
+<div class="fan" aria-hidden="true"><span class="chip t-{r["tone"]}"></span><span class="chip t-{r["tone"]}"></span><span class="chip t-{r["tone"]} has-photo">{img0}<span class="chip-name">{x["name"]}</span></span></div>
+</div></section>
+<section class="wrap sec"><h2>From this range</h2><div class="looks">{figs}</div></section>
+<section class="wrap sec"><h2>What a shop needs to know</h2>{spec(rows)}</section>
+{faq_html(x['faqs'])}
+<section class="wrap sec"><h2>More in this range</h2><ul class="sub-links">{more}</ul></section>
+<section class="wrap sec"><h2>Also from Lugano</h2>{chips()}</section>
+{cta_band()}'''
+    return page(x['slug'], x['title'], x['desc'], body, crumb=crumb, extra_ld=[faq_ld(x['faqs'])],
+                active=r['slug'], parent=(r['slug'], parent_name), tone=r['tone'])
+
 
 PAGES = {}
 
@@ -536,6 +638,9 @@ PAGES['kids-suits-manufacturer'] = category(
     [("Which kids' sizes do you make?", "Kids' suits come in kids' size runs, sold as sets per colour; prices can differ by size."),
      ("Can I order kids' and men's wear together?", "Yes. One order can mix kids' suits with men's sherwanis, suits and blazers.")],
     [('sherwani-indo-western-manufacturer', 'sherwani &amp; Indo-western'), ('kurta-pajama-jodhpuri-manufacturer', 'kurta pajama &amp; Jodhpuri'), ('blazer-suit-tuxedo-manufacturer', 'blazers &amp; suits')])
+
+for _x in SUBRANGES:
+    PAGES[_x['slug']] = subrange(_x)
 
 APP_FAQ = [
     ('Who can use the Lugano app?', 'Retail shops that buy from Lugano, and our salesmen. Ask for access on WhatsApp or sign up in the app; our office approves your shop.'),
