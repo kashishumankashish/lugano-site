@@ -336,7 +336,7 @@ def page(slug, title, desc, body, crumb=None, extra_ld=(), active=None):
 {''.join(f'<li><a href="/{r["slug"]}"><i class="dot t-{r["tone"]}" aria-hidden="true"></i>{r["name"]}</a></li>' for r in RANGES)}
 <li><a href="/ordering-app">Lugano ordering app</a></li>
 <li><a href="/wholesale">Become a retail partner</a></li></ul></div>
-</div><p class="wrap fine">© {datetime.date.today().year} {BIZ['legal']} · <a href="https://app.lugano.in/privacy.html">Privacy</a></p></footer>
+</div><p class="wrap fine">© {datetime.date.today().year} {BIZ['legal']} · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p></footer>
 <nav class="dock" aria-label="Quick contact"><a class="d-wa" href="{WA_CAT}" rel="nofollow">{ICON["wa"]}WhatsApp</a><a href="tel:{BIZ['phone']}">{ICON["call"]}Call</a><a href="{BIZ['app']}">{ICON["app"]}Open app</a></nav>
 <script>(function(){{var a=document.querySelector('main .actions'),d=document.querySelector('.dock');if(!a||!d||!('IntersectionObserver'in window))return;new IntersectionObserver(function(e){{d.classList.toggle('away',e[0].isIntersecting)}}).observe(a)}})();</script>
 </body>
@@ -633,6 +633,88 @@ PAGES['contact'] = page(
 ])}
 </section>''',
     crumb='Contact', extra_ld=[dict(BUSINESS_LD, **{'@type': 'WholesaleStore'})])
+
+
+# ---------------- Privacy and terms for lugano.in ----------------
+# These cover the website only. The ordering app has its own pages on app.lugano.in.
+LEGAL_DATE = '15 December 2026'
+APP_PRIVACY = 'https://app.lugano.in/privacy.html'
+APP_TERMS = 'https://app.lugano.in/terms.html'
+
+
+def legal_body(h1, intro, sections):
+    parts = ''.join(f'<h2>{h}</h2>{t}' for h, t in sections)
+    return (f'<section class="page-head"><div class="wrap"><h1>{h1}</h1>'
+            f'<p class="lead">{intro}</p><p>Last updated: {LEGAL_DATE}</p></div></section>'
+            f'<section class="wrap sec legal">{parts}</section>')
+
+
+CONTACT_LINE = (f'<p>{BIZ["legal"]} (trading as {BIZ["name"]}), {BIZ["street"]}, {BIZ["city"]} {BIZ["pin"]}, India. '
+                f'Email <a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a>, or call or WhatsApp '
+                f'<a href="tel:{BIZ["phone"]}">{BIZ["phone_display"]}</a>.</p>')
+
+PAGES['privacy'] = page(
+    'privacy', 'Privacy policy | Lugano', 'How lugano.in handles information about visitors: no forms, no cookies, and only anonymous visit counts.',
+    legal_body('Privacy policy',
+        f'This policy covers this website, lugano.in. "Lugano", "we" and "us" mean {BIZ["legal"]}, which trades as {BIZ["name"]}.',
+        [
+        ('What this website collects',
+         '<p>This website has no forms, no sign-in and no advertising, and it sets no cookies.</p>'
+         '<p>We use Vercel Web Analytics to count visits. For each page view it records the page, the time, the site you came from, '
+         'your country and region, and your type of device, operating system and browser. It uses no cookies and keeps no personal '
+         'identifier. It tells visits apart with a code made from the request, and that code is thrown away after 24 hours.</p>'
+         '<p>We also count clicks on the WhatsApp, call, email and ordering app links, together with the page the click came from, '
+         'so we know which pages bring enquiries. We do not record who clicked.</p>'
+         '<p>Our host, Vercel, receives the technical details that every visit to a website sends, such as your IP address, '
+         'so that it can deliver the pages and keep the site secure.</p>'),
+        ('When you contact us',
+         '<p>If you message us on WhatsApp, call us or email us, we receive what you send: usually your name, phone number or email '
+         'address, your shop name, your city and what you are looking for. We use it to reply, send you our catalogue and prices, '
+         'and do business with you. WhatsApp and your email provider handle these messages under their own terms.</p>'),
+        ('Who we share it with',
+         '<p>We do not sell your information or share it for advertising. Our own staff see your messages so they can answer you. '
+         'We may disclose information if the law requires it.</p>'),
+        ('How long we keep it',
+         '<p>We keep messages and order records for as long as we need them for our business and for accounting and tax law. '
+         'If you contacted us and no business followed, ask us and we delete your details.</p>'),
+        ('Your choices',
+         '<p>You can ask us what information we hold about you, ask us to correct it, or ask us to delete it where the law does not '
+         'require us to keep it. You can also tell us to stop contacting you. Write to us at the address below.</p>'),
+        ('Links to other sites',
+         f'<p>Links on this site open WhatsApp, Google Maps and the Lugano ordering app. Each has its own privacy policy. '
+         f'The ordering app\'s policy is at <a href="{APP_PRIVACY}">app.lugano.in/privacy.html</a>.</p>'),
+        ('Children', '<p>This website is for businesses and is not meant for children.</p>'),
+        ('Changes', '<p>If we change this policy, we will update the date at the top of this page.</p>'),
+        ('Contact', CONTACT_LINE),
+        ]),
+    crumb='Privacy policy')
+
+PAGES['terms'] = page(
+    'terms', 'Terms of use | Lugano', 'The terms for using lugano.in, the website of Lugano Ethnic Wear, a menswear manufacturer and wholesaler in Delhi.',
+    legal_body('Terms of use',
+        f'These terms cover this website, lugano.in, run by {BIZ["legal"]}, which trades as {BIZ["name"]}. By using the site you agree to them.',
+        [
+        ('About this website',
+         '<p>This website tells retailers what Lugano makes and how to buy from us. It does not sell anything directly.</p>'),
+        ('Designs, stock and prices',
+         '<p>Prices are not shown on this site. We send them on WhatsApp, and they can change.</p>'
+         '<p>Ranges, designs, sizes and stock described here can change at any time. Photos show the style of a range. '
+         'The colour, fabric and detail of a design you order can differ, so please check the design with us before you order.</p>'
+         '<p>Nothing on this site is an offer to sell. An order is confirmed only when Lugano accepts it. Billing, delivery and '
+         'payment follow our usual terms of trade with you.</p>'),
+        ('Our content',
+         '<p>The Lugano name, logo, photos and text on this site belong to Lugano. Please ask us before you copy or reuse them.</p>'),
+        ('Other sites and the ordering app',
+         f'<p>Links here open WhatsApp, Google Maps and the Lugano ordering app, which have their own terms. '
+         f'The ordering app\'s terms are at <a href="{APP_TERMS}">app.lugano.in/terms.html</a>.</p>'),
+        ('Liability',
+         '<p>We work to keep this site correct, but it is provided as it is. Lugano is not liable for losses caused by the site being '
+         'unavailable or by mistakes on it, except where the law says otherwise.</p>'),
+        ('Law', f'<p>These terms are governed by the laws of India, and the courts at {BIZ["city"]} have jurisdiction.</p>'),
+        ('Changes', '<p>If we change these terms, we will update the date at the top of this page.</p>'),
+        ('Contact', CONTACT_LINE),
+        ]),
+    crumb='Terms of use')
 
 NOT_FOUND = page('404', 'Page not found | Lugano', 'This page does not exist.',
                  f'''<section class="page-head"><div class="wrap"><h1>Page not found</h1>
