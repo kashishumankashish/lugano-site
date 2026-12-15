@@ -306,3 +306,6 @@ a.chip:hover{transform:translateY(-6px);rotate:0deg}
 .legal > *{max-width:720px}
 .legal h2{font-size:1.25rem;margin:1.6em 0 .4em}
 .legal p{margin:0 0 .8em;line-height:1.6}
+.chip.has-photo.chip::before{background:linear-gradient(to top,rgb(0 0 0/.72),rgb(0 0 0/.25) 45%,transparent 70%);opacity:1}
+.t-mustard.has-photo .chip-name{text-shadow:0 1px 8px rgb(0 0 0/.4)}
+.t-mustard.has-photo .sizes{color:#fff}
