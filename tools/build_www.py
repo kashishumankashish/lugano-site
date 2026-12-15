@@ -137,7 +137,10 @@ def faq_ld(faqs):
 
 
 
-VERSION = TODAY.replace("-", "")
+# Version the stylesheet by its contents, so a changed style.css is never served from an old cache.
+import hashlib
+with open(os.path.join(OUT, 'style.css'), 'rb') as _f:
+    VERSION = hashlib.sha256(_f.read()).hexdigest()[:10]
 # ---------------- Ranges, photos and shared pieces ----------------
 # Each range is one "chip" on the shade card: its colour, its size run, its page.
 RANGES = [
