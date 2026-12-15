@@ -303,6 +303,6 @@ a.chip:hover{transform:translateY(-6px);rotate:0deg}
 .look{margin:0}
 .look img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#eee}
 .look figcaption{margin-top:8px;font-size:.95rem}
-.legal{max-width:720px}
+.legal > *{max-width:720px}
 .legal h2{font-size:1.25rem;margin:1.6em 0 .4em}
 .legal p{margin:0 0 .8em;line-height:1.6}
