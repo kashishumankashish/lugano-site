@@ -162,10 +162,46 @@ MEN_SIZES = [34, 36, 38, 40, 42, 44, 46, 48]
 IMG_DIR = os.path.join(OUT, 'img')
 
 
+# Model photos Kashish supplied (15 Dec 2026), per range: (file in www/img without .jpg, short caption, alt text).
+# The first one also fills the range's chip.
+LOOKS = {
+    'blazer': [
+        ('blazer-tuxedo', 'Three-piece tuxedo with beaded lapels',
+         'Model in a black three-piece tuxedo with beaded shawl lapels, matching waistcoat and black bow tie'),
+        ('blazer-suit', 'Textured two-piece suit',
+         'Model in a light grey textured two-piece suit with notch lapels over a white textured shirt'),
+    ],
+    'sherwani': [
+        ('sherwani-indo-western', 'Indo-western sherwani with belt',
+         'Model in an off-white Indo-western sherwani with thread and mirror work, small red accents and a matching belt'),
+    ],
+    'kurta': [
+        ('kurta-jodhpuri', 'Jodhpuri bandhgala with embroidered crest',
+         'Model in a cream Jodhpuri bandhgala with a gold embroidered crest on the chest and an embroidered collar'),
+        ('kurta-nehru-jacket', 'Embroidered Nehru jacket with kurta',
+         'Model in a cream Nehru jacket with gold-tone floral embroidery worn over a cream kurta'),
+    ],
+}
+IMG_SIZE = 'width="1086" height="1448"'
+
+
 def photo(key, alt):
+    if key in LOOKS:
+        f, _, a = LOOKS[key][0]
+        return f'<img src="/img/{f}.jpg" alt="{esc(a)}" {IMG_SIZE} loading="lazy" decoding="async">'
     if os.path.exists(os.path.join(IMG_DIR, key + '.jpg')):
         return f'<img src="/img/{key}.jpg" alt="{esc(alt)}" loading="lazy" decoding="async">'
     return ''
+
+
+def looks_html(key):
+    items = LOOKS.get(key)
+    if not items:
+        return ''
+    figs = ''.join(
+        f'<figure class="look"><img src="/img/{f}.jpg" alt="{esc(a)}" {IMG_SIZE} loading="lazy" decoding="async">'
+        f'<figcaption>{esc(c)}</figcaption></figure>' for f, c, a in items)
+    return f'<section class="wrap sec"><h2>From this range</h2><div class="looks">{figs}</div></section>'
 
 
 ICON = {
@@ -327,6 +363,7 @@ def category(slug, title, desc, crumb, h1, intro, ranges, why, occasions, faqs, 
 {sizes_html(r)}
 <div class="fan" aria-hidden="true"><span class="chip t-{r["tone"]}"></span><span class="chip t-{r["tone"]}"></span><span class="chip t-{r["tone"]}{" has-photo" if photo(r["key"], "") else ""}">{photo(r["key"], "")}<span class="chip-name">{r["name"]}</span></span></div>
 </div></section>
+{looks_html(r["key"])}
 <section class="wrap sec"><h2>What we make in this range</h2>{made}</section>
 <section class="wrap sec"><h2>What a shop needs to know</h2>{spec(rows)}</section>
 {faq_html(faqs)}

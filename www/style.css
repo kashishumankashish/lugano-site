@@ -298,3 +298,8 @@ a.chip:hover{transform:translateY(-6px);rotate:0deg}
 .p-mustard{--band:#3f2402;--band-2:#231301;--on-band:#fbecd3;--on-band-2:#dcc29b}
 .app-band .ticks li::before{border-color:var(--mustard)}
 .range-head.t-green .btn.wa{background:#fff;color:var(--wa);border-color:#fff}.range-head.t-green .btn.wa:hover{background:#e6f4ec}
+.chip img{object-position:center 18%}
+.looks{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));max-width:760px}
+.look{margin:0}
+.look img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#eee}
+.look figcaption{margin-top:8px;font-size:.95rem}
